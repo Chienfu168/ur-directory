@@ -1,0 +1,7 @@
+.cache/
+site/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+merge.json
