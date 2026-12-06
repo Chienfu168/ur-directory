@@ -1,0 +1,109 @@
+# ============================================================
+# 都更產業名錄 — 產業設定檔（config/industries.yaml）
+# 要新增或關閉一個產業，只要改這個檔案，不用動程式。
+#   enabled: false  → 這次不跑
+#   type: gcis      → 從經濟部商工登記抓「公司」（用名稱關鍵字＋營業項目代碼判斷）
+#   type: opendata  → 從政府資料開放平臺抓各縣市的「名冊」（事務所／個人執業）
+#   type: cases     → 從內政部核定案件反查實施者，並帶出實績
+# 順序有意義：同一對象出現在多個產業時，排前面的產業的欄位優先。
+# id 會成為 API 的角色代碼（roles[].role），發布後請勿更名。
+# ============================================================
+
+industries:
+
+  # ---------- 實績類放最前面：案件資料也決定實施者的名稱與縣市 ----------
+  # 從案件資料反查「真正有核定案件」的實施者，並帶出核定案件數、案件縣市分布、最近核定日。
+  # 多數實施者是一般建設公司（名稱沒有「都更」字樣），這一類是找到它們最有效的方法。
+  - id: ur_implementer
+    name: 都更實施者（有核定案件）
+    enabled: true
+    type: cases
+    dataset_ids: [8201]          # 內政部國土管理署「民間都更事業」（全國都市更新事業辦理情形）
+
+  # ---------- 公司登記類（經濟部商工登記） ----------
+  - id: ur_company
+    name: 都更實施者／顧問公司
+    enabled: true
+    type: gcis
+    # 公司名稱含以下任一字詞就納入候選
+    keywords: [都市更新, 都更, 危老, 更新開發, 都市再生, 自主更新, 更新事業, 城市更新, 老屋重建, 重建開發]
+    # 執行時加 --broad 才會掃這些（量大，約 4 萬家，需數小時）
+    broad_keywords: [建設, 開發, 不動產, 地產, 置業, 建築經理]
+    # 有登記以下任一營業項目就收錄；名稱命中 keywords 的公司則一律收錄
+    # 每週增量更新時，全國有異動的公司只要新增了這些營業項目，也會自動加入
+    business_codes: [H701080, H701090]   # 都市更新重建業、都市更新整建維護業
+
+  - id: construction_mgmt
+    name: 建築經理公司
+    enabled: true
+    type: gcis
+    keywords: [建築經理, 建經]
+    business_codes: []           # 建經公司沒有專屬營業項目代碼，只依名稱收錄
+    require_code: false          # false＝名稱命中即收錄
+
+  # ---------- 名冊類（政府資料開放平臺，各縣市地政局／國土署） ----------
+  # dataset_ids：已知的資料集編號（data.gov.tw/dataset/<編號>）
+  # catalog_pattern：另外用正規表示式比對「全平臺資料集清單」的名稱，自動找到新上架的縣市名冊
+  # exclude_pattern：名稱含這些字的資料集排除（統計表等）
+
+  - id: land_agent
+    name: 地政士
+    enabled: true
+    type: opendata
+    # 25111 為內政部全國地政士開業資料（約 1 萬筆，含所屬公會）；各縣市名冊多半有電話，兩者自動合併
+    dataset_ids: [25111, 134674, 125912, 28726, 84334, 89572, 109246, 167862, 165896]
+    catalog_pattern: "地政士.*(名冊|名單|清冊|開業資料)"
+    exclude_pattern: "統計|年報|人數|家數|裁罰|檢查"
+
+  - id: appraiser
+    name: 不動產估價師
+    enabled: true
+    type: opendata
+    dataset_ids: [131809, 30928, 83945, 53426, 87055, 168004]
+    catalog_pattern: "估價師.*(名冊|名單|清冊)"
+    exclude_pattern: "統計|年報|人數|家數|考試"
+
+  - id: architect
+    name: 建築師
+    enabled: true
+    type: opendata
+    dataset_ids: [9517, 67725]             # 9517 為內政部國土管理署全國開業登記
+    catalog_pattern: "建築師.*(名冊|開業登記)"
+    exclude_pattern: "統計|人數|家數|性別|得獎|臺北市建築師開業登記"
+
+  - id: contractor
+    name: 營造業（新北市）
+    enabled: false
+    type: opendata
+    dataset_ids: [125258]                   # 新北市營造業工程登記；其他縣市可自行加入
+
+  - id: broker
+    name: 不動產經紀業
+    enabled: false                          # 想納入就改成 true
+    type: opendata
+    dataset_ids: [134934, 26477, 83770, 67714, 167859, 165717]
+    catalog_pattern: "不動產經紀業.*(名冊|名單|清冊)"
+    exclude_pattern: "統計|年報|裁罰"
+
+# ------------------------------------------------------------
+# 欄位對應：各縣市名冊的欄位名稱不一致，程式依下列候選名稱自動對應
+# 碰到新的欄位名稱，加進對應的清單即可
+# ------------------------------------------------------------
+field_map:
+  # 名冊類
+  person:  [姓名, 地政士姓名, 估價師姓名, 建築師姓名, 負責人, 代表人, 負責人姓名, Name]
+  office:  [事務所名稱, 事務所, 公司名稱, 商號名稱, 名稱, 經紀業名稱, 廠商名稱, OfficeName]
+  address: [事務所地址, 事務所所在地, 地址, 營業地址, 公司地址, 所在地, OfficeAddress]
+  phone:   [事務所電話, 電話, 市話, 聯絡電話, Tel, Phone]
+  license: [開業證書字號, 開業證號, 開業證字號, 證書字號, 證號, 備查字號, 許可字號, 登記證字號, License_No]
+  expiry:  [執照有效期限, 有效期限, 開業證書有效期限, Validity_period_of_license]
+  guild:   [所屬公會, 公會, 加入公會, Name_of_Registration_with_the_guild]
+  # 案件類
+  implementer: [實施者, 實施者名稱]
+  case_name:   [案名, 案件名稱, 計畫名稱]
+  method:      [處理方式]
+  case_type:   [案件類型]
+  case_city:   [縣市]
+  case_district: [鄉鎮市區, 行政區]
+  area:        [更新單元面積(㎡), 更新單元面積, 面積]
+  approved:    [事業計畫核定日期, 核定日期]

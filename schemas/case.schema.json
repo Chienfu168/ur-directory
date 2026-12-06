@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chienfu168.github.io/ur-directory/v1/schemas/case.schema.json",
+  "title": "都更產業名錄：核定案件（case）",
+  "type": "object",
+  "required": ["id", "name", "implementer_name", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^case-[0-9a-f]{12}$", "description": "永久 ID（依案名＋縣市）"},
+    "name": {"type": "string", "description": "案名"},
+    "method": {"type": ["string", "null"], "description": "處理方式：重建／整維"},
+    "city": {"type": ["string", "null"]},
+    "district": {"type": ["string", "null"]},
+    "area_m2": {"type": ["number", "null"], "description": "更新單元面積（平方公尺）"},
+    "case_type": {"type": ["string", "null"], "description": "民間自辦／政府主導"},
+    "implementer_name": {"type": "string"},
+    "implementer_id": {"type": ["string", "null"], "description": "對應 entity.id"},
+    "approved": {"type": ["string", "null"], "format": "date", "description": "事業計畫核定日期"},
+    "source": {"type": "string"}
+  }
+}

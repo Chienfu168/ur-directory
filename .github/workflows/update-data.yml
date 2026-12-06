@@ -1,0 +1,151 @@
+name: 更新名錄資料
+
+# 抓資料 → 合併 → 檢查 → 開 PR 給人審。合併 PR 後才會發布到網站（publish.yml）。
+on:
+  schedule:
+    - cron: "17 2 * * 1"     # 每週一 10:17（臺北）：公司異動增量更新
+    - cron: "23 3 3 * *"     # 每月 3 日 11:23（臺北）：全部產業完整重抓
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "weekly＝公司異動增量；full＝完整重抓；broad＝完整重抓＋掃描建設／開發等約 4 萬家（數小時）"
+        type: choice
+        options: [weekly, full, broad]
+        default: weekly
+      only:
+        description: "只跑這些產業 id（逗號分隔，留空＝全部啟用的產業；weekly 模式不適用）"
+        required: false
+        default: ""
+      days:
+        description: "weekly 模式往回查幾天"
+        required: false
+        default: "7"
+      dry_run:
+        description: "試算：只產出結果供下載檢視，不開 PR"
+        type: boolean
+        default: false
+      allow_mass_removal:
+        description: "允許一次移除超過 20% 的資料（確認來源真的大量下架時才勾）"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: 先跑測試（失敗就不抓資料）
+        run: pytest -q
+
+      - name: 決定模式
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "${{ github.event.schedule }}" = "23 3 3 * *" ]; then echo "mode=full" >> "$GITHUB_OUTPUT"; else echo "mode=weekly" >> "$GITHUB_OUTPUT"; fi
+          else
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          fi
+          echo "today=$(TZ=Asia/Taipei date +%F)" >> "$GITHUB_OUTPUT"
+
+      # 快取：營業項目查詢等。中斷或逾時後重跑可從斷點繼續（失敗也會存）
+      - name: 還原快取
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache
+          key: urdir-cache-${{ github.run_id }}
+          restore-keys: urdir-cache-
+
+      - name: 抓取
+        env:
+          URDIR_TODAY: ${{ steps.mode.outputs.today }}
+        run: |
+          case "${{ steps.mode.outputs.mode }}" in
+            weekly) python -m urdir weekly --days "${{ inputs.days || '7' }}" ;;
+            full)   python -m urdir collect ${{ inputs.only && format('--only {0}', inputs.only) || '' }} ;;
+            broad)  python -m urdir collect --broad ${{ inputs.only && format('--only {0}', inputs.only) || '' }} ;;
+          esac
+
+      - name: 儲存快取
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache
+          key: urdir-cache-${{ github.run_id }}
+
+      - name: 合併（移除超過 20% 會中止，資料不寫入）
+        id: merge
+        env:
+          URDIR_TODAY: ${{ steps.mode.outputs.today }}
+        run: |
+          python -m urdir merge ${{ inputs.allow_mass_removal && '--allow-mass-removal' || '' }} | tee merge.json
+          {
+            echo "summary<<EOF"
+            python - <<'PY'
+          import json
+          m = json.load(open("merge.json"))
+          meta = json.load(open("data/meta.json"))
+          print(f"- 對象 {m['entities']:,} 筆，核定案件 {m['cases']:,} 件")
+          print(f"- 本次新增 {m['added']}、修改 {m['updated']}、移除 {m['removed']}")
+          print("")
+          print("| 角色 | 筆數 |")
+          print("| --- | ---: |")
+          for r in meta["roles"]:
+              print(f"| {r['label']} | {r['count']:,} |")
+          bad = [d for d in meta["datasets"] if not str(d.get("result", "")).rstrip().endswith(("筆", "件", "家"))]
+          if bad:
+              print("\n**需要注意的資料集**\n")
+              for d in bad:
+                  print(f"- {d['industry']} / {d['dataset']} {d.get('title', '')}：{d['result']}")
+          PY
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: JSON Schema 檢查
+        run: python -m urdir validate
+
+      - name: 寫入執行摘要
+        env:
+          SUMMARY: ${{ steps.merge.outputs.summary }}
+        run: |
+          echo "## 名錄更新（${{ steps.mode.outputs.mode }}）" >> "$GITHUB_STEP_SUMMARY"
+          echo "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 試算模式：上傳結果供下載
+        if: inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-preview
+          path: data/
+
+      - name: 開 PR
+        if: ${{ !inputs.dry_run }}
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data/update
+          delete-branch: true
+          add-paths: data/
+          commit-message: "資料更新：${{ steps.mode.outputs.today }}（${{ steps.mode.outputs.mode }}）"
+          title: "資料更新：${{ steps.mode.outputs.today }}（${{ steps.mode.outputs.mode }}）"
+          body: |
+            由「更新名錄資料」workflow 自動產生。請檢查差異後合併；合併後會自動發布到網站。
+
+            ${{ steps.merge.outputs.summary }}
+
+            異動明細見 `data/changes/${{ steps.mode.outputs.today }}.json`。
+          labels: data

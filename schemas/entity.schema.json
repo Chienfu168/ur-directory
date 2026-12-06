@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chienfu168.github.io/ur-directory/v1/schemas/entity.schema.json",
+  "title": "都更產業名錄：對象（entity）",
+  "description": "一個可被聯絡的對象：公司、執業者（地政士／估價師／建築師…）、都市更新會、公部門等。一個對象可以有多個角色。",
+  "type": "object",
+  "required": ["id", "kind", "name", "status", "roles", "provenance", "updated"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(co-[0-9]{8}|pro-[0-9a-f]{12}|org-[0-9a-f]{12})$",
+      "description": "永久 ID。co-<統編>：公司；pro-<雜湊>：持證執業者（依類別＋證號）；org-<雜湊>：無統編的組織（依類型＋名稱＋縣市）。一經發布不再改變。"
+    },
+    "kind": {
+      "enum": ["company", "professional", "association", "government", "committee", "other"],
+      "description": "company 公司；professional 持證執業者；association 都市更新會；government 公部門；committee 管理委員會；other 其他"
+    },
+    "name": {"type": "string", "minLength": 1, "description": "公司名稱或事務所名稱"},
+    "ban": {"type": ["string", "null"], "pattern": "^[0-9]{8}$", "description": "統一編號（公司才有）"},
+    "representative": {"type": ["string", "null"], "description": "公司代表人"},
+    "address": {"type": ["string", "null"]},
+    "city": {"type": ["string", "null"], "description": "縣市（已正規化為「臺」與升格後名稱）"},
+    "district": {"type": ["string", "null"], "description": "鄉鎮市區"},
+    "phone": {"type": ["string", "null"]},
+    "status": {"enum": ["active", "inactive", "unknown"], "description": "active 核准設立／執業中；inactive 解散、廢止等；unknown 來源未提供"},
+    "status_text": {"type": ["string", "null"], "description": "來源的原始狀態文字，如「核准設立」「解散」"},
+    "capital": {"type": ["integer", "null"], "description": "資本總額（元）"},
+    "paid_in_capital": {"type": ["integer", "null"], "description": "實收資本額（元）"},
+    "established": {"type": ["string", "null"], "format": "date"},
+    "business_codes": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][0-9A-Z]{6}$"}, "description": "經濟部營業項目代碼"},
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/role"}
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "都更實績（來自內政部核定案件）",
+      "properties": {
+        "case_count": {"type": "integer", "minimum": 0},
+        "case_cities": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "last_approved": {"type": ["string", "null"], "format": "date"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "每個欄位的資料來源，如 {\"phone\": \"dgt:134674\", \"address\": \"gcis\"}",
+      "additionalProperties": {"type": "string"}
+    },
+    "sources": {"type": "array", "items": {"type": "string"}, "description": "提供此對象資料的所有來源"},
+    "fetched": {"type": "string", "format": "date", "description": "最近一次從來源擷取的日期"},
+    "updated": {"type": "string", "format": "date", "description": "本名錄中此對象內容最近變動的日期"}
+  },
+  "$defs": {
+    "role": {
+      "type": "object",
+      "required": ["role", "label", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "role": {"type": "string", "description": "角色代碼，對應 config/industries.yaml 的 id，如 ur_implementer、land_agent"},
+        "label": {"type": "string", "description": "角色中文名稱"},
+        "basis": {"enum": ["case", "business_code", "name", "registry"], "description": "認定依據：case 有核定案件；business_code 登記營業項目；name 名稱相關；registry 官方名冊"},
+        "detail": {"type": ["string", "null"], "description": "細分類，如「顧問／整合」"},
+        "person": {"type": ["string", "null"], "description": "持證人姓名"},
+        "license_no": {"type": ["string", "null"]},
+        "license_expiry": {"type": ["string", "null"]},
+        "guild": {"type": ["string", "null"], "description": "所屬公會"},
+        "source": {"type": "string"}
+      }
+    }
+  }
+}
