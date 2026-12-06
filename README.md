@@ -29,7 +29,7 @@
 | `v1/entities.json` | 全部對象 |
 | `v1/by-city/<縣市>.json` | 依縣市分檔 |
 | `v1/by-role/<角色>.json` | 依角色分檔 |
-| `v1/cases.json` | 核定案件（以 `implementer_id` 連到對象） |
+| `v1/cases.json` | 核定案件（以 `implementer_ids` 連到對象） |
 | `v1/changes/index.json`、`v1/changes/<日期>.json` | 每次更新的新增／修改／移除，供增量同步 |
 | `v1/schemas/*.json` | JSON Schema |
 | `downloads/ur-directory.xlsx`、`.csv` | 給人看的下載檔 |

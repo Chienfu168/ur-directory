@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chienfu168.github.io/ur-directory/v1/schemas/case.schema.json",
+  "title": "核定案件",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "city",
+    "district",
+    "method",
+    "case_type",
+    "area_m2",
+    "approved_date",
+    "implementers",
+    "implementer_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^case-[0-9a-f]{12}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "city": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "district": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "case_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "area_m2": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "approved_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "implementers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "implementer_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

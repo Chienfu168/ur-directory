@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chienfu168.github.io/ur-directory/v1/schemas/entity.schema.json",
+  "title": "對象（entity）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "name",
+    "roles",
+    "city",
+    "district",
+    "address",
+    "phone",
+    "fax",
+    "tax_id",
+    "company",
+    "people",
+    "stats",
+    "sources",
+    "updated_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(co-\\d{8}|of-[0-9a-f]{10}|org-[0-9a-f]{10})$",
+      "description": "co-統編／of-事務所雜湊／org-組織雜湊，發布後不變"
+    },
+    "kind": {
+      "enum": [
+        "company",
+        "office",
+        "association",
+        "government",
+        "organization"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z_]+$"
+      },
+      "uniqueItems": true
+    },
+    "city": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "district": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "address": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "phone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fax": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tax_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{8}$"
+    },
+    "company": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "capital": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "paid_in_capital": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "representative": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "register_org": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "setup_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "last_change_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "business_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "role"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "license_no": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "valid_until": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "cases_approved",
+        "case_cities",
+        "last_approved_date"
+      ],
+      "properties": {
+        "cases_approved": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "case_cities": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "last_approved_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  }
+}

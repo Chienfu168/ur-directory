@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chienfu168.github.io/ur-directory/v1/schemas/changes.schema.json",
+  "title": "異動清單",
+  "type": "object",
+  "required": [
+    "date",
+    "previous_count",
+    "count",
+    "added",
+    "modified",
+    "removed"
+  ],
+  "properties": {
+    "date": {
+      "type": "string"
+    },
+    "previous_count": {
+      "type": "integer"
+    },
+    "count": {
+      "type": "integer"
+    },
+    "added": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "roles": {
+            "type": "array"
+          },
+          "fields": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "modified": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "roles": {
+            "type": "array"
+          },
+          "fields": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "removed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "roles": {
+            "type": "array"
+          },
+          "fields": {
+            "type": "array"
+          }
+        }
+      }
+    }
+  }
+}

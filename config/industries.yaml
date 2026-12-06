@@ -1,0 +1,171 @@
+# 產業設定：要收哪些產業、來源、關鍵字、欄位對應。
+# 新增產業只改這裡（說明見 docs/新增產業.md）。
+
+version: 1
+
+publish:
+  base_url: https://chienfu168.github.io/ur-directory/
+  title: 都更產業名錄
+
+# 角色：對象可同時有多個角色。key 會出現在 API（by-role/<key>.json），發布後不要改名。
+roles:
+  implementer:
+    label: 都更實施者
+    description: 內政部民間都更事業核定案件中的實施者
+  ur_registered:
+    label: 登記都更業
+    description: 商工登記有都市更新重建業（H701080）或整建維護業（H701090）
+  ur_named:
+    label: 名稱含都更
+    description: 公司名稱含「都市更新」「都更」等字樣
+  land_agent:
+    label: 地政士
+    description: 內政部開業地政士名冊
+  appraiser:
+    label: 不動產估價師
+    description: 各縣市開業不動產估價師名冊
+  architect:
+    label: 建築師
+    description: 內政部建築師開業登記
+  broker:
+    label: 不動產經紀業
+    description: 內政部不動產經紀業備查資料
+
+gcis:
+  base_url: https://data.gcis.nat.gov.tw/od/data/api
+  apis:
+    keyword: 6BBA2268-1367-4B42-9CCA-BC17499EBE8C   # 公司登記關鍵字查詢
+    items: 236EE382-4942-41A9-BD03-CA0709025E7C     # 公司登記基本資料-應用三（營業項目）
+    detail: 5F64D864-61CB-4D0D-8AD9-492047CC1EA6    # 公司登記基本資料-應用一
+    changes: 4347A009-6489-4F19-AC79-78F366BE7976   # 公司資料異動查詢（依最後核准變更日）
+  throttle_seconds: 0.3
+  page_size: 1000
+
+industries:
+  # ── 誰有在做 ──────────────────────────────────────────
+  ur_cases:
+    label: 民間都更事業核定案件
+    type: ur_cases
+    enabled: true
+    role: implementer
+    resolve_companies: true     # 用 GCIS 精確比對實施者名稱，掛上統編
+    source:
+      name: 民間都更事業
+      provider: 內政部國土管理署
+      dataset: https://data.gov.tw/dataset/8201
+      url: https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/B6478523-955C-4300-A211-CA0207CF6731/resource/83BF0E39-2746-4422-B58C-6D5F51F73668/download
+      columns:
+        method: 處理方式
+        city: 縣市
+        district: 鄉鎮市區
+        name: 案名
+        area_m2: 更新單元面積(㎡)
+        case_type: 案件類型
+        implementer: 實施者
+        approved_date: 事業計畫核定日期
+
+  # ── 誰有資格做 ────────────────────────────────────────
+  ur_company:
+    label: 都更相關公司
+    type: gcis_company
+    enabled: true
+    business_items:
+      H701080: 都市更新重建業
+      H701090: 都市更新整建維護業
+    item_role: ur_registered
+    name_role: ur_named
+    name_keywords: [都市更新, 都更]
+    broad_keywords: [建設, 開發, 營造, 不動產]   # 只有 collect --broad 才掃
+    source:
+      name: 商工登記公示資料
+      provider: 經濟部商業發展署
+      dataset: https://data.gcis.nat.gov.tw/od/datacategory
+
+  # ── 周邊專業 ──────────────────────────────────────────
+  land_agent:
+    label: 地政士
+    type: roster
+    enabled: true
+    role: land_agent
+    sources:
+      - name: 地政士開業資料
+        provider: 內政部地政司
+        dataset: https://data.gov.tw/dataset/25111
+        url: https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/862A6771-490E-43C1-BAF5-857E1E36D714/resource/B6125F28-4319-4716-9C49-501A32623BB7/download
+        columns:
+          person: Name
+          license_no: License_No
+          valid_until: Validity_period_of_license
+          office: OfficeName
+          address: OfficeAddress
+          fax: Fax
+          guild: Name_of_Registration_with_the_guild
+
+  appraiser:
+    label: 不動產估價師
+    type: roster
+    enabled: true
+    role: appraiser
+    sources:
+      - name: 臺北市開業不動產估價師名冊
+        provider: 臺北市政府地政局
+        dataset: https://data.gov.tw/dataset/131809
+        url: https://data.taipei/api/dataset/223a731d-f4ac-452b-b89b-a39b8ba64a27/resource/de252802-daa0-4074-898b-96db79485e70/download
+        default_city: 臺北市
+        columns: {person: 姓名, license_no: 開業證書字號, valid_until: 有效期限, office: 事務所名稱, address: 事務所地址, phone: 事務所電話}
+      - name: 臺中市開業不動產估價師名冊
+        provider: 臺中市政府地政局
+        dataset: https://data.gov.tw/dataset/83945
+        url: https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=8535c806-c6ce-43cf-a96f-24ed7ca8f44e
+        default_city: 臺中市
+        columns: {person: 姓名, license_no: 開業證書字號, valid_until: 有效期限, office: 事務所名稱, address: 事務所地址, phone: 電話}
+      - name: 臺南市開業不動產估價師名冊
+        provider: 臺南市政府地政局
+        dataset: https://data.gov.tw/dataset/53426
+        url: https://data.tainan.gov.tw/File/ResourceCsvDownload/1303f4de-b0e7-48e7-a1fc-aa711fac7e32
+        default_city: 臺南市
+        columns: {person: 姓名, office: 事務所名稱, phone: 事務所電話, address: [地址-村里, 地址-街路門牌]}
+      - name: 桃園市立案不動產估價師事務所清冊
+        provider: 桃園市政府地政局
+        dataset: https://data.gov.tw/dataset/30928
+        url: https://opendata.tycg.gov.tw/api/dataset/0f20e6f0-66c8-4e14-bd65-9876019a3cae/resource/adf27593-3f3f-48d8-b027-4b03c04fc6ce/download
+        default_city: 桃園市
+        columns: {person: 姓名, license_no: 開業證書字號, valid_until: 有效期限, office: 事務所名稱, address: 事務所地址, phone: 聯絡電話, fax: 傳真}
+      - name: 南投縣開業不動產估價師名冊
+        provider: 南投縣政府
+        dataset: https://data.gov.tw/dataset/168004
+        url: https://data.nantou.gov.tw/dataset/065e4401-d417-4bf3-892b-c65756acd234/resource/24348e5e-acf4-4ffc-9353-c6cc644ff411/download/appraisernantou.csv
+        default_city: 南投縣
+        columns: {person: 姓名, license_no: 開業證書字號, valid_until: 有效期限, office: 事務所名稱, address: 事務所地址, phone: 事務所電話}
+      - name: 107年高雄市不動產估價師清冊
+        provider: 高雄市政府地政局
+        dataset: https://data.gov.tw/dataset/87055
+        url: https://data.kcg.gov.tw/File/DirectDownload/051519db-fdfc-4589-80bb-6acb3038a7ee
+        enabled: false   # 107 年舊資料，等高雄市更新再開
+        default_city: 高雄市
+        columns: {person: 估價師姓名, valid_until: 開業證書有效期限, office: 事務所名稱, address: 事務所地址}
+
+  architect:
+    label: 建築師
+    type: roster
+    enabled: true
+    role: architect
+    sources:
+      - name: 建築師開業登記資訊
+        provider: 內政部國土管理署
+        dataset: https://data.gov.tw/dataset/9517
+        url: https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/6B5F6233-BF03-496C-8F9A-4C6E5C5DA9DC/resource/730A1DE8-94E1-4B45-8DD1-65B73B5EC09A/download
+        encoding: cp950
+        columns: {person: 建築師姓名, license_no: 開業證號, office: 事務所名稱, address: 事務所所在地}
+
+  broker:
+    label: 不動產經紀業
+    type: roster
+    enabled: false     # 擴充範例：開啟前先確認欄位（見 docs/新增產業.md）
+    role: broker
+    sources:
+      - name: 不動產經紀業備查資料
+        provider: 內政部地政司
+        dataset: https://data.gov.tw/dataset/25114
+        url: https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/7EBDF5C8-58E7-4393-8C7B-018CFE00642A/resource/21C19CB2-61BF-400C-9CD3-D9E3543BEFE5/download
+        columns: {office: name_of_broking_agency, address: location, license_no: permitno1}

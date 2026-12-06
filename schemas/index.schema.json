@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chienfu168.github.io/ur-directory/v1/schemas/index.schema.json",
+  "title": "總覽",
+  "type": "object",
+  "required": [
+    "api_version",
+    "generated_at",
+    "data_date",
+    "counts",
+    "roles",
+    "cities",
+    "files",
+    "attribution"
+  ],
+  "properties": {
+    "api_version": {
+      "const": "v1"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "data_date": {
+      "type": "string"
+    },
+    "counts": {
+      "type": "object"
+    },
+    "roles": {
+      "type": "object"
+    },
+    "cities": {
+      "type": "object"
+    },
+    "files": {
+      "type": "object"
+    },
+    "changes": {
+      "type": "array"
+    },
+    "attribution": {
+      "type": "object"
+    }
+  }
+}
