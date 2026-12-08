@@ -121,6 +121,9 @@ def build(cfg: dict, out: Path | None = None, now: datetime | None = None) -> Pa
         pindex = write_all(cfg, ents, raw_changes, data_date, dl / "partners", base)
         C.write_json(dl / "partners" / "index.json", pindex)
 
+    from .sync import write_all as write_sync
+    write_sync(cfg, ents, data_date, now.isoformat(timespec="seconds"), out, base)
+
     index = {
         "api_version": API,
         "generated_at": now.isoformat(timespec="seconds"),
@@ -133,6 +136,7 @@ def build(cfg: dict, out: Path | None = None, now: datetime | None = None) -> Pa
             "entities": url(f"{API}/entities.json"),
             "cases": url(f"{API}/cases.json"),
             "changes": url(f"{API}/changes/index.json"),
+            "sync": url(f"{API}/sync/index.json"),
             "schemas": {p.stem.replace(".schema", ""): url(f"{API}/schemas/{p.name}") for p in sorted(C.SCHEMAS.glob("*.json"))},
             "downloads": {"xlsx": url("downloads/ur-directory.xlsx"), "csv": url("downloads/ur-directory.csv"),
                           "partners": url("downloads/partners/index.json")},

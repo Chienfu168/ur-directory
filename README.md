@@ -33,6 +33,7 @@
 | `v1/changes/index.json`、`v1/changes/<日期>.json` | 每次更新的新增／修改／移除，供增量同步 |
 | `v1/schemas/*.json` | JSON Schema |
 | `downloads/ur-directory.xlsx`、`.csv` | 給人看的下載檔 |
+| `v1/sync/index.json`、`v1/sync/<角色>/<縣市>.json` | 外部系統線上更新用：依產業 × 縣市切片，附指紋與比對鍵，見 [外部系統線上更新手冊](docs/外部系統線上更新手冊.md) |
 | `downloads/partners/` | 平台（ur-promoter-app）產業名錄 CSV 匯入檔，見 [使用端整合](docs/使用端整合.md#五之一平台-csv-匯入ur-promoter-app-產業名錄) |
 
 資料格式見 [docs/資料格式.md](docs/資料格式.md)，串接方式見 [docs/使用端整合.md](docs/使用端整合.md)。
@@ -68,6 +69,7 @@ python -m urdir build-site       # 產出 site/
 - [資料格式](docs/資料格式.md)：對象、角色、案件、ID 規則、版本政策
 - [使用端整合](docs/使用端整合.md)：WordPress 外掛、App 如何讀取與增量同步
 - [GitHub Actions 運用說明](docs/GitHub-Actions運用說明.md)：第一次設定、各 workflow、出問題怎麼查
+- [外部系統線上更新手冊](docs/外部系統線上更新手冊.md)：依產業、縣市同步，比對既有資料不重複
 - [新增產業](docs/新增產業.md)：改 `config/industries.yaml` 擴充地政士以外的類別
 
 ## 授權與資料來源

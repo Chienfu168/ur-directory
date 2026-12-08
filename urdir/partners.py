@@ -98,8 +98,10 @@ def _description(e: dict, role_labels: dict, data_date: str) -> str:
     return "\n".join(lines)
 
 
-def build_rows(cfg: dict, ents: list[dict], data_date: str) -> list[dict]:
-    """對象 → 匯入列（含 _id、_category_key、_city 供分檔用）。名稱重複時加縣市區分。"""
+def build_rows(cfg: dict, ents: list[dict], data_date: str, date_of=None) -> list[dict]:
+    """對象 → 匯入列（含 _id、_category_key、_city 供分檔用）。名稱重複時加縣市區分。
+
+    date_of(e)：核對日與簡介擷取日改用每筆自己的日期（同步檔用 updated_at，內容沒變就不會變）。"""
     pc = cfg["partners"]
     order = pc["category_by_role"]
     role_labels = {k: v["label"] for k, v in cfg["roles"].items()}
@@ -117,13 +119,14 @@ def build_rows(cfg: dict, ents: list[dict], data_date: str) -> list[dict]:
         if name_count[name] > 1:
             name = f"{name}（{_tai(e['city'] or '未知縣市', tai)}）"
         people = e.get("people") or []
+        d = date_of(e) if date_of else data_date
         rows.append({
             "_id": e["id"], "_category": cats[0], "_city": e["city"] or "未知",
             "名稱": name,
             "分類": cats[0],
             "地區": _tai((e["city"] or "") + (e["district"] or ""), tai),
             "標語": _tagline(e, role_labels),
-            "簡介": _description(e, role_labels, data_date),
+            "簡介": _description(e, role_labels, d),
             "聯絡人": people[0]["name"] if len(people) == 1 else "",
             "電話": e.get("phone") or "",
             "Email": "", "官方網站": "",
@@ -131,7 +134,7 @@ def build_rows(cfg: dict, ents: list[dict], data_date: str) -> list[dict]:
             "權重": pc.get("weight", 1),
             "狀態": pc.get("status", "已上架"),
             "已核對": "是" if pc.get("verified", True) else "否",
-            "核對日": data_date if pc.get("verified", True) else "",
+            "核對日": d if pc.get("verified", True) else "",
             "資料來源": pc.get("source_type", "政府開放資料"),
             "來源網址": _source_url(e, srcs),
             "置頂到期": "", "排序": 0,
