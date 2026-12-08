@@ -169,3 +169,24 @@ industries:
         dataset: https://data.gov.tw/dataset/25114
         url: https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/7EBDF5C8-58E7-4393-8C7B-018CFE00642A/resource/21C19CB2-61BF-400C-9CD3-D9E3543BEFE5/download
         columns: {office: name_of_broking_agency, address: location, license_no: permitno1}
+
+# ── 平台產業名錄匯入檔（ur-promoter-app「相關產業資訊分享」CSV 匯入格式）──
+# 說明見 docs/使用端整合.md「平台 CSV 匯入」。
+partners:
+  # 對象有多個角色時，依序取第一個對到的當「分類」，其餘放進「服務標籤」
+  category_by_role:
+    implementer: 實施者
+    ur_registered: 都更規劃
+    ur_named: 都更規劃
+    appraiser: 估價師
+    architect: 建築師
+    land_agent: 地政士
+    broker: 不動產經紀
+  kinds: [company, office]   # 只匯出公司與事務所；都市更新會、政府機關、查不到統編的組織不匯
+  region_tai: true          # 地區寫「台北市」而不是「臺北市」，跟平台現有資料一致
+  status: 已上架
+  tier: 一般
+  weight: 1
+  verified: true            # 來自官方名冊，標為已核對，核對日＝資料日期
+  source_type: 政府開放資料
+  max_file_mb: 4.5          # 平台上傳上限 5 MB，超過就依縣市拆檔

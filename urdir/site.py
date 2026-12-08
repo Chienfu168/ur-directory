@@ -81,11 +81,12 @@ def build(cfg: dict, out: Path | None = None, now: datetime | None = None) -> Pa
         roles[key] = {"label": rc["label"], "description": rc.get("description"), "count": len(rows), "url": url(rel)}
 
     # 異動清單
-    changes = []
+    changes, raw_changes = [], []
     for p in sorted(C.CHANGES.glob("*.json"), reverse=True):
         if p.name == "index.json":
             continue
         ch = C.read_json(p)
+        raw_changes.append(ch)
         rel = f"{API}/changes/{p.name}"
         C.write_json(out / rel, ch, pretty=False)
         changes.append({"date": ch["date"], "added": len(ch["added"]), "modified": len(ch["modified"]),
@@ -114,6 +115,12 @@ def build(cfg: dict, out: Path | None = None, now: datetime | None = None) -> Pa
         if s:
             snaps[key] = s.get("fetched_at")
     data_date = max([c["date"] for c in changes] + [d for d in snaps.values() if d] or [now.date().isoformat()])
+
+    if cfg.get("partners"):
+        from .partners import write_all
+        pindex = write_all(cfg, ents, raw_changes, data_date, dl / "partners", base)
+        C.write_json(dl / "partners" / "index.json", pindex)
+
     index = {
         "api_version": API,
         "generated_at": now.isoformat(timespec="seconds"),
@@ -127,7 +134,8 @@ def build(cfg: dict, out: Path | None = None, now: datetime | None = None) -> Pa
             "cases": url(f"{API}/cases.json"),
             "changes": url(f"{API}/changes/index.json"),
             "schemas": {p.stem.replace(".schema", ""): url(f"{API}/schemas/{p.name}") for p in sorted(C.SCHEMAS.glob("*.json"))},
-            "downloads": {"xlsx": url("downloads/ur-directory.xlsx"), "csv": url("downloads/ur-directory.csv")},
+            "downloads": {"xlsx": url("downloads/ur-directory.xlsx"), "csv": url("downloads/ur-directory.csv"),
+                          "partners": url("downloads/partners/index.json")},
         },
         "changes": changes[:10],
         "sources_fetched_at": snaps,
