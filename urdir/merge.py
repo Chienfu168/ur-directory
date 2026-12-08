@@ -210,20 +210,22 @@ def run(cfg: dict, today: str | None = None) -> dict:
     }
     C.write_json(C.ROOT / "merge.json", summary)
     C.CACHE.mkdir(exist_ok=True)
+    warn = C.CACHE / "collect-warnings.md"
     with open(C.CACHE / "merge-summary.md", "w", encoding="utf-8", newline="\n") as f:
-        f.write(summary_markdown(cfg, summary, ch))
+        f.write(summary_markdown(cfg, summary, ch, warn.read_text(encoding="utf-8") if warn.exists() else ""))
     return summary
 
 
-def summary_markdown(cfg: dict, s: dict, ch: dict, limit: int = 30) -> str:
+def summary_markdown(cfg: dict, s: dict, ch: dict, warnings: str = "", limit: int = 30) -> str:
     labels = {k: v["label"] for k, v in cfg["roles"].items()}
-    lines = [f"## 資料更新 {s['date']}", "",
+    lines = [f"## 資料更新 {s['date']}", ""] + ([warnings.rstrip(), ""] if warnings else []) + [
              f"- 對象 {s['entities']} 筆（新增 {s['added']}、修改 {s['modified']}、移除 {s['removed']}）",
              f"- 核定案件 {s['cases']} 件", "", "| 角色 | 筆數 |", "| --- | --- |"]
     lines += [f"| {labels.get(r, r)} | {n} |" for r, n in s["roles"].items()]
     lines += ["", "| 產業 | 抓取日 | 來源筆數 |", "| --- | --- | --- |"]
     for k, v in s["snapshots"].items():
-        cnt = "、".join(f"{x['name']} {x.get('count')}" for x in v["sources"])
+        cnt = "、".join(f"{x['name']} {x.get('count')}" + (f"（⚠ 沿用 {x.get('kept_from')}）" if x.get("guard") else "")
+                       for x in v["sources"])
         lines.append(f"| {k} | {v['fetched_at']} | {cnt} |")
     for title, items in (("新增", ch["added"]), ("移除", ch["removed"]), ("修改", ch["modified"])):
         if not items:

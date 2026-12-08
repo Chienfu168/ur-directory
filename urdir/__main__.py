@@ -20,8 +20,10 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("collect", help="完整抓取")
     c.add_argument("--only", help="只抓這些產業，逗號分隔（例：land_agent,appraiser）")
     c.add_argument("--broad", action="store_true", help="加掃建設、開發等公司的營業項目（約 4 萬家，耗時數小時）")
+    c.add_argument("--force", action="store_true", help="略過移除保護（確認來源真的大量減少時才用）")
     w = sub.add_parser("weekly", help="只更新上週有異動的公司")
     w.add_argument("--days", type=int, default=7)
+    w.add_argument("--force", action="store_true", help="略過移除保護")
     sub.add_parser("merge", help="合併快照並產出異動清單")
     sub.add_parser("validate", help="JSON Schema 檢查")
     b = sub.add_parser("build-site", help="產出 site/")
@@ -41,13 +43,15 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "collect":
         from .sources import collect
         only = [s.strip() for s in a.only.split(",")] if a.only else None
-        res = collect(cfg, only=only, broad=a.broad)
+        res = collect(cfg, only=only, broad=a.broad, force=a.force)
         print(json.dumps(res, ensure_ascii=False, indent=2))
-        return 1 if any(isinstance(v, str) for v in res.values()) else 0
+        # 部分失敗或觸發保護：沿用上次快照、照常開 PR（警告寫在 PR 內文）；全部失敗才算錯誤
+        return 1 if res and all(isinstance(v, str) for v in res.values()) else 0
     if a.cmd == "weekly":
         from .sources import weekly
-        res = weekly(cfg, days=a.days)
-        print(json.dumps({k: {x: (len(y) if isinstance(y, list) else y) for x, y in v.items()} for k, v in res.items()},
+        res = weekly(cfg, days=a.days, force=a.force)
+        print(json.dumps({k: v if isinstance(v, str) else {x: (len(y) if isinstance(y, list) else y) for x, y in v.items()}
+                          for k, v in res.items()},
                          ensure_ascii=False, indent=2))
         return 0
     if a.cmd == "merge":

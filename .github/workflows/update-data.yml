@@ -21,6 +21,10 @@ on:
         description: "（full 用）加掃約 4 萬家建設公司（耗時數小時）"
         type: boolean
         default: false
+      force:
+        description: "略過移除保護（確認來源真的大量減少時才勾）"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -65,17 +69,24 @@ jobs:
 
       - name: 每週異動
         if: steps.mode.outputs.mode == 'weekly'
-        run: python -m urdir weekly
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          [ "$FORCE" = "true" ] && args+=(--force)
+          python -m urdir weekly "${args[@]}"
 
       - name: 完整抓取
         if: steps.mode.outputs.mode == 'full'
         env:
           ONLY: ${{ inputs.only }}
           BROAD: ${{ steps.mode.outputs.broad }}
+          FORCE: ${{ inputs.force }}
         run: |
           args=()
           [ -n "$ONLY" ] && args+=(--only "$ONLY")
           [ "$BROAD" = "true" ] && args+=(--broad)
+          [ "$FORCE" = "true" ] && args+=(--force)
           python -m urdir collect "${args[@]}"
 
       - run: python -m urdir merge

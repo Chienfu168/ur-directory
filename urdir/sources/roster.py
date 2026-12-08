@@ -51,9 +51,17 @@ def collect_roster(ind: dict, client) -> dict:
         if src.get("enabled", True) is False:
             continue
         log.info("下載 %s", src["name"])
-        rows = parse_roster(client.get_bytes(src["url"]), src)
+        meta = {k: src.get(k) for k in ("name", "provider", "dataset", "url")}
+        try:
+            rows = parse_roster(client.get_bytes(src["url"]), src)
+        except Exception as e:  # 單一來源失敗：記下來，由 guard 決定沿用上次資料
+            log.error("  %s 失敗：%s", src["name"], e)
+            used.append(meta | {"count": 0, "error": str(e)})
+            continue
         log.info("  %d 筆", len(rows))
         records.extend(rows)
-        used.append({k: src.get(k) for k in ("name", "provider", "dataset", "url")} | {"count": len(rows)})
+        used.append(meta | {"count": len(rows)})
+    if used and all(u.get("error") for u in used):
+        raise RuntimeError("所有來源都失敗：" + "；".join(u["error"] for u in used))
     records.sort(key=lambda r: (r["source"], r["office"] or "", r["person"] or "", r["license_no"] or ""))
     return {"sources": used, "records": records}

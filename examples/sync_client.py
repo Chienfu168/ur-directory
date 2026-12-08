@@ -110,7 +110,10 @@ def upsert(db: sqlite3.Connection, rec: dict, now: str, stats: dict) -> None:
 
 
 def sync(db_path: str, roles: list[str] | None = None, cities: list[str] | None = None,
-         base: str = DEFAULT_BASE, fetch: Callable[[str], bytes] = http_fetch, log=print) -> dict:
+         base: str = DEFAULT_BASE, fetch: Callable[[str], bytes] = http_fetch, log=print,
+         max_removed_ratio: float = 0.1, hold_min: int = 20, force_removal: bool = False) -> dict:
+    """同步一次。一次要下架的筆數超過「已同步筆數 × max_removed_ratio」且多於 hold_min 筆時，
+    先不下架（stats["removal_held"]），其餘新增、更新照常寫入。"""
     db = sqlite3.connect(db_path)
     db.row_factory = sqlite3.Row
     db.executescript(SCHEMA)
@@ -155,12 +158,18 @@ def sync(db_path: str, roles: list[str] | None = None, cities: list[str] | None 
             if gone and (not roles or r["role"] in roles) and (not cities or r["city"] in cities):
                 db.execute("DELETE FROM memberships WHERE role=? AND city=?", (r["role"], r["city"]))
                 db.execute("DELETE FROM slices WHERE role=? AND city=?", (r["role"], r["city"]))
-    # 已訂閱的切片裡都沒有了 → 下架
-    with db:
-        cur = db.execute("""UPDATE partners SET status='removed', synced_at=?
-                            WHERE status='active' AND urdir_id IS NOT NULL
-                              AND urdir_id NOT IN (SELECT urdir_id FROM memberships)""", (now,))
-        stats["removed"] = cur.rowcount
+    # 已訂閱的切片裡都沒有了 → 下架。一次下架太多就先暫停，交給管理者確認（force_removal=True 才執行）
+    gone_where = """status='active' AND urdir_id IS NOT NULL
+                    AND urdir_id NOT IN (SELECT urdir_id FROM memberships)"""
+    to_remove = db.execute(f"SELECT COUNT(*) FROM partners WHERE {gone_where}").fetchone()[0]
+    active = db.execute("SELECT COUNT(*) FROM partners WHERE status='active' AND urdir_id IS NOT NULL").fetchone()[0]
+    if to_remove > max(active * max_removed_ratio, hold_min) and not force_removal:
+        stats["removal_held"] = to_remove
+        log(f"⚠ 這次要下架 {to_remove} 筆（共 {active} 筆），超過 {max_removed_ratio:.0%}，已暫停；確認後加 --force-removal 重跑")
+    else:
+        with db:
+            cur = db.execute(f"UPDATE partners SET status='removed', synced_at=? WHERE {gone_where}", (now,))
+            stats["removed"] = cur.rowcount
     stats["data_date"] = index["data_date"]
     db.close()
     return stats
@@ -174,9 +183,10 @@ def main(argv=None) -> int:
     p.add_argument("--roles", help="產業（角色）代碼，逗號分隔；省略＝全部")
     p.add_argument("--cities", help="縣市，逗號分隔（用「臺」）；省略＝全部")
     p.add_argument("--base", default=DEFAULT_BASE)
+    p.add_argument("--force-removal", action="store_true", help="一次下架超過 10%% 時仍執行")
     a = p.parse_args(argv)
     split = lambda s: [x.strip() for x in s.split(",") if x.strip()] if s else None  # noqa: E731
-    stats = sync(a.db, split(a.roles), split(a.cities), a.base)
+    stats = sync(a.db, split(a.roles), split(a.cities), a.base, force_removal=a.force_removal)
     print(json.dumps(stats, ensure_ascii=False, indent=2))
     return 0
 

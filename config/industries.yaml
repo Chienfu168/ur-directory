@@ -41,6 +41,13 @@ gcis:
   throttle_seconds: 0.3
   page_size: 1000
 
+# 移除保護：來源筆數變 0 或比上次少太多時，不覆蓋上次的資料（說明見 urdir/guard.py）。
+# 產業或單一來源可再加 guard: {max_drop_ratio: …, min_records: …} 覆蓋。
+# 確認是真的大量減少時，用 collect --force（或 workflow 的 force 選項）略過。
+guard:
+  max_drop_ratio: 0.2   # 比上次少超過 20% 視為異常
+  min_records: 0        # 少於這個數視為異常（0＝不檢查）
+
 industries:
   # ── 誰有在做 ──────────────────────────────────────────
   ur_cases:

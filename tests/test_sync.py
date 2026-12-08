@@ -128,5 +128,10 @@ def test_reference_client_city_and_role_filter(cfg, project, tmp_path):
     snap["companies"]["00113850"]["address"] = "新北市板橋區文化路1號"
     C.write_json(C.SOURCES / "ur_company.json", snap)
     out = _build(cfg, "2026-12-20")
-    client.sync(db, roles=["ur_named", "ur_registered"], cities=["臺北市"], base=base, fetch=fetch, log=lambda *_: None)
-    assert _rows(db)["co-00113850"]["status"] == "removed"
+    # 一次下架比例過高 → 先暫停（測試資料少，把門檻調到 0 筆起算）
+    s = client.sync(db, roles=["ur_named", "ur_registered"], cities=["臺北市"], base=base, fetch=fetch,
+                    log=lambda *_: None, hold_min=0)
+    assert s["removal_held"] == 1 and _rows(db)["co-00113850"]["status"] == "active"
+    s = client.sync(db, roles=["ur_named", "ur_registered"], cities=["臺北市"], base=base, fetch=fetch,
+                    log=lambda *_: None, hold_min=0, force_removal=True)
+    assert s["removed"] == 1 and _rows(db)["co-00113850"]["status"] == "removed"
