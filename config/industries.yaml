@@ -47,8 +47,9 @@ roles:
     partner: {category: 建築師, priority: 50}
   broker:
     label: 不動產經紀業
-    description: 內政部不動產經紀業備查資料
-    partner: {category: 不動產經紀, priority: 70}
+    description: 內政部不動產經紀業備查資料（仲介與代銷公司、商號）
+    since: "2026-12-09"
+    partner: {category: 不動產經紀, priority: 70, tagline: 不動產經紀業（仲介／代銷）}
 
 gcis:
   base_url: https://data.gcis.nat.gov.tw/od/data/api
@@ -187,14 +188,17 @@ industries:
   broker:
     label: 不動產經紀業
     type: roster
-    enabled: false     # 擴充範例：開啟前先確認欄位（見 docs/新增產業.md）
+    enabled: true
     role: broker
     sources:
       - name: 不動產經紀業備查資料
         provider: 內政部地政司
         dataset: https://data.gov.tw/dataset/25114
         url: https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/7EBDF5C8-58E7-4393-8C7B-018CFE00642A/resource/21C19CB2-61BF-400C-9CD3-D9E3543BEFE5/download
-        columns: {office: name_of_broking_agency, address: location, license_no: permitno1}
+        # 2026-12-09 確認：約 9,100 筆（公司 8,200、商號 900），UTF-8；欄位名大小寫要對。
+        # 有統編，所以用統編併到同一家公司（跟登記都更業、實施者共用一筆，不另開事務所）。
+        # 沒有個人證照：PermitNo1 是備查文號，不是人員證號，不放進 license_no。
+        columns: {office: Name_of_Broking_Agency, address: location, tax_id: BusinessAdministrationNumber}
 
 # ── 平台產業名錄匯入檔（ur-promoter-app「相關產業資訊分享」CSV 匯入格式）──
 # 說明見 docs/使用端整合.md「平台 CSV 匯入」。

@@ -120,7 +120,11 @@ def build(cfg: dict, snapshots: dict[str, dict]) -> tuple[dict[str, dict], list[
             office = r.get("office") or (f"{r['person']}事務所" if r.get("person") else None)
             if not office:
                 continue
-            e = get(office_id(office, r.get("city")), "office", office)
+            if r.get("tax_id"):  # 有統編（如經紀業）：併到同一家公司，跟登記都更業、實施者共用一筆
+                e = get(company_id(r["tax_id"]), "company", office)
+                e["tax_id"] = e["tax_id"] or r["tax_id"]
+            else:
+                e = get(office_id(office, r.get("city")), "office", office)
             _add(e, role, key)
             for f in ("city", "district", "address", "phone", "fax"):
                 if e[f] is None and r.get(f):

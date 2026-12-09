@@ -4,13 +4,14 @@ from __future__ import annotations
 import csv
 import io
 import logging
+import re
 
 from ..http import decode_bytes
 from ..normalize import clean, roc_to_iso, split_city
 
 log = logging.getLogger(__name__)
 
-FIELDS = ("person", "license_no", "valid_until", "office", "address", "phone", "fax", "guild")
+FIELDS = ("person", "license_no", "valid_until", "office", "address", "phone", "fax", "guild", "tax_id")
 
 
 def _pick(row: dict, spec) -> str | None:
@@ -40,6 +41,11 @@ def parse_roster(data: bytes, src: dict) -> list[dict]:
         rec["valid_until"] = roc_to_iso(rec["valid_until"]) or rec["valid_until"]
         if rec["phone"]:
             rec["phone"] = clean(rec["phone"].replace("  ", " "))
+        if "tax_id" in cols:  # 有統編才能併到同一家公司；沒設這欄的名冊不加，快照維持原樣
+            tax = re.sub(r"\D", "", rec["tax_id"] or "")
+            rec["tax_id"] = tax if len(tax) == 8 else None
+        else:
+            del rec["tax_id"]
         rec["source"] = src["name"]
         out.append(rec)
     return out

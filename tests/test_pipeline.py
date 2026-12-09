@@ -16,6 +16,7 @@ def _files(cfg):
         ind["ur_cases"]["source"]["url"]: fixture_bytes("ur_cases.csv"),
         ind["land_agent"]["sources"][0]["url"]: fixture_bytes("land_agent.csv"),
         ind["architect"]["sources"][0]["url"]: fixture_bytes("architect.csv", "cp950"),
+        ind["broker"]["sources"][0]["url"]: fixture_bytes("broker.csv"),
     }
     for s in ind["appraiser"]["sources"]:
         files[s["url"]] = fixture_bytes("appraiser_tc.csv") if s["name"].startswith("臺中市") else b""
@@ -41,7 +42,8 @@ def test_full_pipeline(cfg, project):
 
     # 旺群：實施者（2 案）且以統編合併
     wq = ents["co-11111111"]
-    assert wq["roles"] == ["implementer"]
+    assert wq["roles"] == ["broker", "implementer"]  # 經紀業名冊用統編併進同一家公司
+    assert wq["company"]["representative"] == "王小明"
     assert wq["stats"]["cases_approved"] == 2
     assert wq["stats"]["case_cities"] == {"新北市": 1, "臺北市": 1}
     # 御福：登記都更業＋名稱含都更
@@ -51,6 +53,13 @@ def test_full_pipeline(cfg, project):
     assert kinds["臺南市政府"] == "government"
     assert any(k == "association" for k in kinds.values())
     # 共同執業事務所合併兩位地政士
+    # 經紀業：同統編兩張備查併一筆、商號也用統編、沒統編的才當事務所
+    jia = ents["co-12345670"]
+    assert jia["kind"] == "company" and jia["roles"] == ["broker"] and jia["tax_id"] == "12345670"
+    assert jia["city"] == "臺北市" and jia["district"] == "大安區"
+    assert ents["co-23456781"]["name"] == "乙水不動產仲介經紀商"
+    bing = next(e for e in ents.values() if e["name"] == "丙川不動產經紀社")
+    assert bing["kind"] == "office" and bing["tax_id"] is None
     office = next(e for e in ents.values() if e["name"] == "力文聯合事務所")
     assert [p["name"] for p in office["people"]] == ["張玉霞", "簡清洲"]
 
@@ -64,6 +73,13 @@ def test_full_pipeline(cfg, project):
     index = json.loads((out / "v1" / "index.json").read_text(encoding="utf-8"))
     assert index["counts"]["entities"] == len(ents)
     assert index["roles"]["implementer"]["count"] == 4
+    assert index["roles"]["broker"]["count"] == 4
+    sync = json.loads((out / "v1" / "sync" / "index.json").read_text(encoding="utf-8"))
+    broker = next(x for x in sync["industries"] if x["role"] == "broker")
+    assert broker["partner_category"] == "不動產經紀" and broker["since"]
+    tp = json.loads((out / "v1" / "sync" / "broker" / "臺北市.json").read_text(encoding="utf-8"))
+    jia = next(r for r in tp["data"] if r["id"] == "co-12345670")
+    assert jia["match"]["tax_id"] == "12345670" and "統一編號 12345670" in jia["partner"]["簡介"]
     assert index["files"]["entities"].endswith("/v1/entities.json")
     assert (out / "v1" / "by-city" / "臺北市.json").exists()
     assert (out / "v1" / "by-role" / "land_agent.json").exists()

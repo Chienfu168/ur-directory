@@ -110,7 +110,8 @@ def _tagline(e: dict, role_labels: dict, primary: str | None = None, rp: dict | 
 def _description(e: dict, role_labels: dict, data_date: str) -> str:
     lines = []
     co = e.get("company")
-    if co:
+    if co or e.get("tax_id"):  # 經紀業等名冊只帶統編、沒有公司登記資料
+        co = co or {}
         bits = [f"統一編號 {e['tax_id']}"] if e.get("tax_id") else []
         if co.get("representative"):
             bits.append(f"代表人 {co['representative']}")
