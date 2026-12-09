@@ -2,6 +2,12 @@
   "api_version": "v1",
   "changes": [
     {
+      "date": "2026-12-09",
+      "added": 9093,
+      "modified": 13,
+      "removed": 0
+    },
+    {
       "date": "2026-12-06",
       "added": 14389,
       "modified": 0,
