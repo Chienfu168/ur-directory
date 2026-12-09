@@ -111,7 +111,7 @@ def test_tagline_template_and_fallback(cfg):
     labels = {k: v["label"] for k, v in cfg["roles"].items()}
     rp = role_partner(cfg)
     rp["appraiser"] = rp["appraiser"] | {"tagline": "{city}{label}・{extra.grade}等"}
-    assert _tagline(_ent(extra={"grade": "甲"}), labels, "appraiser", rp) == "臺北市不動產估價師・甲等"
+    assert _tagline(_ent(extra={"appraiser": {"grade": "甲"}}), labels, "appraiser", rp) == "臺北市不動產估價師・甲等"
     # 範本用到的值沒有 → 預設規則
     assert _tagline(_ent(), labels, "appraiser", rp) == "開業不動產估價師"
     two = _ent(people=[{"name": "甲", "role": "appraiser"}, {"name": "乙", "role": "appraiser"}])

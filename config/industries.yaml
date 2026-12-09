@@ -49,7 +49,11 @@ roles:
     label: 不動產經紀業
     description: 內政部不動產經紀業備查資料（仲介與代銷公司、商號）
     since: "2026-12-09"
-    partner: {category: 不動產經紀, priority: 70, tagline: 不動產經紀業（仲介／代銷）}
+    partner:
+      category: 不動產經紀
+      priority: 70
+      tagline: "不動產經紀業（{extra.services}）"     # services 沒值時退回預設標語
+      description: ["負責人 {extra.representative}。", "加盟品牌：{extra.franchise}。"]  # 缺值的那行略過
 
 gcis:
   base_url: https://data.gcis.nat.gov.tw/od/data/api
@@ -198,7 +202,19 @@ industries:
         # 2026-12-09 確認：約 9,100 筆（公司 8,200、商號 900），UTF-8；欄位名大小寫要對。
         # 有統編，所以用統編併到同一家公司（跟登記都更業、實施者共用一筆，不另開事務所）。
         # 沒有個人證照：PermitNo1 是備查文號，不是人員證號，不放進 license_no。
-        columns: {office: Name_of_Broking_Agency, address: location, tax_id: BusinessAdministrationNumber}
+        columns:
+          office: Name_of_Broking_Agency
+          address: location
+          tax_id: BusinessAdministrationNumber
+          extra:                      # 放進 entity.extra.broker，不參與比對
+            services: [businessitems_real_estate_broking, businessitems_rea1_estate_selling, Operating_foreign_real_estate_broking_or_selling]
+            representative: Principal_Name
+            franchise: Franchising_Name_of_franchising_company
+            org_type: organizational_type
+        map:                          # Y/N 換成文字；換成空字串＝沒有，接起來時略過
+          businessitems_real_estate_broking: {"Y": 仲介, "N": ""}
+          businessitems_rea1_estate_selling: {"Y": 代銷, "N": ""}
+          Operating_foreign_real_estate_broking_or_selling: {"Y": 國外不動產, "N": ""}
 
 # ── 平台產業名錄匯入檔（ur-promoter-app「相關產業資訊分享」CSV 匯入格式）──
 # 說明見 docs/使用端整合.md「平台 CSV 匯入」。

@@ -11,14 +11,15 @@ from .normalize import clean, company_id, office_id, org_id, split_city
 log = logging.getLogger(__name__)
 
 ENTITY_FIELDS = ("id", "kind", "name", "roles", "city", "district", "address", "phone", "fax",
-                 "tax_id", "company", "people", "stats", "sources", "updated_at")
+                 "tax_id", "company", "people", "stats", "sources", "extra", "updated_at")
+# extra：{角色: {欄位: 值}}，產業特有欄位；沒有時整個鍵省略（既有對象的內容與指紋不變）
 COMPARE_SKIP = {"updated_at"}
 
 
 def _blank(eid: str, kind: str, name: str) -> dict:
     return {"id": eid, "kind": kind, "name": name, "roles": [], "city": None, "district": None,
             "address": None, "phone": None, "fax": None, "tax_id": None, "company": None,
-            "people": [], "stats": None, "sources": [], "updated_at": None}
+            "people": [], "stats": None, "sources": [], "extra": {}, "updated_at": None}
 
 
 def _add(e: dict, role: str | None = None, source: str | None = None) -> None:
@@ -129,6 +130,8 @@ def build(cfg: dict, snapshots: dict[str, dict]) -> tuple[dict[str, dict], list[
             for f in ("city", "district", "address", "phone", "fax"):
                 if e[f] is None and r.get(f):
                     e[f] = r[f]
+            for k, v in (r.get("extra") or {}).items():  # 同一對象多筆紀錄：先出現的值優先
+                e["extra"].setdefault(role, {}).setdefault(k, v)
             if r.get("person"):
                 p = {"name": r["person"], "role": role, "license_no": r.get("license_no"),
                      "valid_until": r.get("valid_until")}
@@ -140,6 +143,10 @@ def build(cfg: dict, snapshots: dict[str, dict]) -> tuple[dict[str, dict], list[
         e["sources"].sort()
         e["people"].sort(key=lambda p: (p["role"], p["name"], p["license_no"] or ""))
         e["name"] = clean(e["name"]) or e["id"]
+        if e["extra"]:
+            e["extra"] = {r: dict(sorted(v.items())) for r, v in sorted(e["extra"].items())}
+        else:
+            del e["extra"]
     cases_out.sort(key=lambda c: (c["approved_date"] or "", c["id"]), reverse=True)
     return ents, cases_out
 
@@ -198,7 +205,7 @@ def run(cfg: dict, today: str | None = None) -> dict:
     ents, cases = build(cfg, snaps)
     old = {e["id"]: e for e in C.read_jsonl(C.DATA / "entities.jsonl")}
     ch = diff(old, ents, today)
-    rows = [{k: ents[i][k] for k in ENTITY_FIELDS} for i in sorted(ents)]
+    rows = [{k: ents[i][k] for k in ENTITY_FIELDS if k in ents[i]} for i in sorted(ents)]
     C.write_jsonl(C.DATA / "entities.jsonl", rows)
     C.write_jsonl(C.DATA / "cases.jsonl", cases)
     changed = bool(ch["added"] or ch["modified"] or ch["removed"])
