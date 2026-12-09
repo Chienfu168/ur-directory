@@ -62,6 +62,7 @@ gcis:
     items: 236EE382-4942-41A9-BD03-CA0709025E7C     # 公司登記基本資料-應用三（營業項目）
     detail: 5F64D864-61CB-4D0D-8AD9-492047CC1EA6    # 公司登記基本資料-應用一
     changes: 4347A009-6489-4F19-AC79-78F366BE7976   # 公司資料異動查詢（依最後核准變更日）
+    business: 426D5542-5F05-43EB-83F9-F1300F14E1F1  # 商業登記基本資料-應用一（商號，依統編 President_No）
   throttle_seconds: 0.3
   page_size: 1000
 
@@ -207,6 +208,7 @@ industries:
         # 2026-12-09 確認：約 9,100 筆（公司 8,200、商號 900），UTF-8；欄位名大小寫要對。
         # 有統編，所以用統編併到同一家公司（跟登記都更業、實施者共用一筆，不另開事務所）。
         # 沒有個人證照：PermitNo1 是備查文號，不是人員證號，不放進 license_no。
+        repair_names: true            # 名稱有「?」（原始檔罕用字遺失）時，依統編查商工登記補回正確名稱
         columns:
           office: Name_of_Broking_Agency
           address: location

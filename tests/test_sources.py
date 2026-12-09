@@ -121,3 +121,36 @@ def test_companies_weekly(cfg):
     assert summary["added"] == ["11111111"]
     assert summary["removed"] == ["00015204"]
     assert set(snap["companies"]) == {"11111111"}
+
+
+def test_repair_lost_characters_in_names():
+    from urdir.sources.roster import repair_names
+    gcis = FakeGcis({"50984687": {"name": "滙丞廣告股份有限公司"}, "11112222": {"name": "完全改名有限公司"}},
+                    businesses={"81390400": "衆信不動產仲介企業社"})
+    recs = [{"office": "?丞廣告股份有限公司", "tax_id": "50984687"},
+            {"office": "?丞廣告股份有限公司", "tax_id": "50984687"},      # 同統編只查一次
+            {"office": "?信不動產仲介企業社", "tax_id": "81390400"},      # 商號查商業登記
+            {"office": "�月地產有限公司", "tax_id": "11112222"},     # 登記名稱對不上 → 不換
+            {"office": "?無統編不動產", "tax_id": None},
+            {"office": "正常名稱有限公司", "tax_id": "99999999"}]            # 沒有遺失字元 → 不查
+    fixed, missed = repair_names(recs, gcis)
+    assert fixed == 3
+    assert [r["office"] for r in recs[:3]] == ["滙丞廣告股份有限公司"] * 2 + ["衆信不動產仲介企業社"]
+    assert missed == ["�月地產有限公司", "?無統編不動產"]
+    assert gcis.lookups == ["50984687", "81390400", "11112222"]
+
+
+def test_repair_names_in_collect_and_lookup_failure(cfg):
+    ind = cfg["industries"]["broker"]
+    data = fixture_bytes("broker.csv").decode("utf-8-sig").replace("乙水不動產仲介經紀商", "乙?不動產仲介經紀商")
+
+    class Broken(FakeGcis):
+        def registered_name(self, tax_id):
+            raise RuntimeError("系統忙碌")
+
+    client = FakeClient({ind["sources"][0]["url"]: data.encode("utf-8")})
+    ok = collect_roster(ind, client, FakeGcis({}, businesses={"23456781": "乙水不動產仲介經紀商"}))
+    assert any(r["office"] == "乙水不動產仲介經紀商" for r in ok["records"])
+    assert ok["sources"][0]["names_repaired"] == 1 and ok["sources"][0]["names_unrepaired"] == []
+    bad = collect_roster(ind, client, Broken({}))                      # 查詢失敗：保留原名、來源照常
+    assert bad["sources"][0]["count"] == 5 and bad["sources"][0]["names_unrepaired"] == ["乙?不動產仲介經紀商"]

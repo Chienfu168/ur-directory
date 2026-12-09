@@ -81,7 +81,7 @@ def register(type_name: str):
 
 @register("roster")
 def _roster(job: Job) -> dict:
-    body = collect_roster(job.ind, job.client)
+    body = collect_roster(job.ind, job.client, job.gcis)
     job.warnings += [f"{job.key}／{w}" for w in G.apply_roster(job.cfg, job.ind, body, job.prev, job.force)]
     return body
 
