@@ -32,6 +32,10 @@ def _collect(cfg, today):
     return collect(cfg, client=FakeClient(files), gcis=FakeGcis(COMPANIES), today=today)
 
 
+def office_like(ents):
+    return next(e for e in ents.values() if e["name"] == "力文聯合事務所")
+
+
 def test_full_pipeline(cfg, project):
     res = _collect(cfg, "2026-12-06")
     assert all(isinstance(v, int) for v in res.values()), res
@@ -57,6 +61,10 @@ def test_full_pipeline(cfg, project):
     jia = ents["co-12345670"]
     assert jia["kind"] == "company" and jia["roles"] == ["broker"] and jia["tax_id"] == "12345670"
     assert jia["city"] == "臺北市" and jia["district"] == "大安區"
+    # 兩筆備查的 extra 合併：先出現的值優先、後面那筆補上第一筆沒有的加盟品牌
+    assert jia["extra"] == {"broker": {"franchise": "某加盟總部", "org_type": "公司", "representative": "林甲山",
+                                       "services": "仲介"}}
+    assert "extra" not in office_like(ents)  # 沒有產業特有欄位的對象不帶 extra 鍵
     assert ents["co-23456781"]["name"] == "乙水不動產仲介經紀商"
     bing = next(e for e in ents.values() if e["name"] == "丙川不動產經紀社")
     assert bing["kind"] == "office" and bing["tax_id"] is None
@@ -80,6 +88,11 @@ def test_full_pipeline(cfg, project):
     tp = json.loads((out / "v1" / "sync" / "broker" / "臺北市.json").read_text(encoding="utf-8"))
     jia = next(r for r in tp["data"] if r["id"] == "co-12345670")
     assert jia["match"]["tax_id"] == "12345670" and "統一編號 12345670" in jia["partner"]["簡介"]
+    assert jia["partner"]["標語"] == "不動產經紀業（仲介）"
+    assert "負責人 林甲山。" in jia["partner"]["簡介"] and "加盟品牌：某加盟總部。" in jia["partner"]["簡介"]
+    # 旺群主角色是實施者：標語、簡介不套經紀業範本
+    wq_row = next(r for r in tp["data"] if r["id"] == "co-11111111")
+    assert wq_row["partner"]["標語"].startswith("都更實施者") and "負責人" not in wq_row["partner"]["簡介"]
     assert index["files"]["entities"].endswith("/v1/entities.json")
     assert (out / "v1" / "by-city" / "臺北市.json").exists()
     assert (out / "v1" / "by-role" / "land_agent.json").exists()

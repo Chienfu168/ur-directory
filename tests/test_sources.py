@@ -70,9 +70,26 @@ def test_roster_broker_tax_id(cfg):
     assert by["乙水不動產仲介經紀商"]["city"] == "臺中市"   # 舊縣名轉新
     assert by["丙川不動產經紀社"]["tax_id"] is None
     assert all(r["person"] is None and r["license_no"] is None for r in rows)
-    # 沒設 tax_id 欄位的名冊，紀錄不多出這個鍵（快照維持原樣）
+    # extra＋map：Y/N 換成文字、多欄用「、」接、空值不放
+    assert by["乙水不動產仲介經紀商"]["extra"] == {"services": "仲介、代銷", "representative": "陳乙水",
+                                                 "org_type": "商號"}
+    assert by["旺群建設股份有限公司"]["extra"]["services"] == "代銷"
+    # 沒設 tax_id、extra 的名冊，紀錄不多出這些鍵（快照維持原樣）
     arch = cfg["industries"]["architect"]["sources"][0]
-    assert "tax_id" not in parse_roster(fixture_bytes("architect.csv", "cp950"), arch)[0]
+    rec = parse_roster(fixture_bytes("architect.csv", "cp950"), arch)[0]
+    assert "tax_id" not in rec and "extra" not in rec
+
+
+def test_roster_filters(cfg):
+    src = dict(cfg["industries"]["broker"]["sources"][0])
+    rows = parse_roster(fixture_bytes("broker.csv"), src | {"filters": [{"column": "organizational_type", "in": ["公司"]}]})
+    assert len(rows) == 3 and all(r["extra"]["org_type"] == "公司" for r in rows)
+    rows = parse_roster(fixture_bytes("broker.csv"), src | {"filters": [
+        {"column": "BusinessAdministrationNumber", "not_empty": True},
+        {"column": "businessitems_real_estate_broking", "not_in": ["N"]}]})
+    assert sorted(r["office"] for r in rows) == ["乙水不動產仲介經紀商", "甲山不動產仲介經紀有限公司", "甲山不動產仲介經紀有限公司"]
+    with pytest.raises(ValueError, match="欄位對不上"):
+        parse_roster(fixture_bytes("broker.csv"), src | {"filters": [{"column": "不存在", "in": ["x"]}]})
 
 
 def test_roster_column_mismatch(cfg):

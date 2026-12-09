@@ -83,31 +83,44 @@ class _Missing(dict):
         raise KeyError(key)
 
 
+def _context(e: dict, role_labels: dict, role: str | None) -> dict:
+    """範本可用的值（空值不放，範本用到就算缺）。{extra.欄位} 取該角色自己的 extra。"""
+    people = e.get("people") or []
+    ctx = {"label": role_labels.get(role, role), "name": e.get("name"),
+           "labels": "、".join(dict.fromkeys(role_labels.get(r, r) for r in e["roles"])),
+           "city": e.get("city"), "district": e.get("district"),
+           "cases": (e.get("stats") or {}).get("cases_approved"), "people": len(people) or None}
+    ctx |= {f"extra_{k}": v for k, v in ((e.get("extra") or {}).get(role) or {}).items()}
+    return _Missing({k: v for k, v in ctx.items() if v not in (None, "")})
+
+
+def _fill(tpl: str, ctx: dict) -> str | None:
+    """套範本；用到的值缺少就回傳 None。"""
+    try:
+        return tpl.replace("{extra.", "{extra_").format_map(ctx)
+    except (KeyError, ValueError, IndexError):
+        return None
+
+
 def _tagline(e: dict, role_labels: dict, primary: str | None = None, rp: dict | None = None) -> str:
     """有範本就套主角色的 tagline 範本；範本用到的值是空的，就退回預設規則。
 
     範本可用：{label} 主角色名稱、{labels} 全部角色名稱、{name} {city} {district}、
-    {cases} 核定案件數、{people} 執業人數、{extra.欄位} 產業特有欄位。"""
+    {cases} 核定案件數、{people} 執業人數、{extra.欄位} 該角色的產業特有欄位。"""
     tpl = ((rp or {}).get(primary) or {}).get("tagline")
     people = e.get("people") or []
     labels = "、".join(dict.fromkeys(role_labels.get(r, r) for r in e["roles"]))
     if tpl:
-        ctx = {"label": role_labels.get(primary, primary), "labels": labels, "name": e.get("name"),
-               "city": e.get("city"), "district": e.get("district"),
-               "cases": (e.get("stats") or {}).get("cases_approved"), "people": len(people) or None}
-        ctx |= {f"extra.{k}": v for k, v in (e.get("extra") or {}).items()}
-        ctx = {k: v for k, v in ctx.items() if v not in (None, "")}
-        try:
-            return tpl.replace("{extra.", "{extra_").format_map(
-                _Missing({k.replace("extra.", "extra_"): v for k, v in ctx.items()}))
-        except (KeyError, ValueError, IndexError):
-            pass
+        out = _fill(tpl, _context(e, role_labels, primary))
+        if out is not None:
+            return out
     if len(people) > 1:
         return f"{labels}・{len(people)} 位執業"
     return f"開業{labels}" if labels else ""
 
 
-def _description(e: dict, role_labels: dict, data_date: str) -> str:
+def _description(e: dict, role_labels: dict, data_date: str, primary: str | None = None,
+                 rp: dict | None = None) -> str:
     lines = []
     co = e.get("company")
     if co or e.get("tax_id"):  # 經紀業等名冊只帶統編、沒有公司登記資料
@@ -129,6 +142,13 @@ def _description(e: dict, role_labels: dict, data_date: str) -> str:
         names = "、".join(f"{p['name']}（{role_labels.get(p['role'], p['role'])}）" for p in people[:MAX_PEOPLE])
         more = f"等 {len(people)} 位" if len(people) > MAX_PEOPLE else ""
         lines.append(f"執業人員：{names}{more}。")
+    # 主角色的簡介範本（字串或清單）：每行各自套，用到的值缺少就略過那一行
+    tpls = ((rp or {}).get(primary) or {}).get("description") or []
+    ctx = _context(e, role_labels, primary)
+    for tpl in [tpls] if isinstance(tpls, str) else tpls:
+        line = _fill(tpl, ctx)
+        if line:
+            lines.append(line)
     if e.get("address"):
         lines.append(f"地址：{e['address']}")
     lines.append(f"資料來源：政府開放資料（擷取 {data_date}）。")
@@ -163,7 +183,7 @@ def build_rows(cfg: dict, ents: list[dict], data_date: str, date_of=None) -> lis
             "分類": cats[0],
             "地區": _tai((e["city"] or "") + (e["district"] or ""), tai),
             "標語": _tagline(e, role_labels, primary, rp),
-            "簡介": _description(e, role_labels, d),
+            "簡介": _description(e, role_labels, d, primary, rp),
             "聯絡人": people[0]["name"] if len(people) == 1 else "",
             "電話": e.get("phone") or "",
             "Email": "", "官方網站": "",
