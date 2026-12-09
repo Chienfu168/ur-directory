@@ -142,3 +142,32 @@ def test_failed_source_does_not_stop_others(cfg, project):
     res = collect(cfg, only=["architect", "land_agent"], client=Flaky(files), gcis=FakeGcis({}), today="2026-12-06")
     assert isinstance(res["architect"], str) and res["land_agent"] == 3
     assert not (C.SOURCES / "architect.json").exists()
+
+
+def test_same_day_changes_accumulate():
+    from urdir.merge import combine_changes
+    first = {"date": "2026-12-09", "previous_count": 10, "count": 12,
+             "added": [{"id": "a", "name": "?丞", "roles": ["broker"]}, {"id": "b", "name": "乙", "roles": ["broker"]}],
+             "modified": [{"id": "m", "name": "甲", "fields": ["phone"]}],
+             "removed": [{"id": "r", "name": "丙", "roles": ["land_agent"]}]}
+    second = {"date": "2026-12-09", "previous_count": 12, "count": 12,
+              "added": [{"id": "r", "name": "丙", "roles": ["land_agent"]}],
+              "modified": [{"id": "a", "name": "滙丞", "fields": ["name"]}, {"id": "m", "name": "甲", "fields": ["extra"]}],
+              "removed": [{"id": "b", "name": "乙", "roles": ["broker"]}]}
+    c = combine_changes(first, second)
+    assert c["previous_count"] == 10 and c["count"] == 12
+    assert c["added"] == [{"id": "a", "name": "滙丞", "roles": ["broker"]}]      # 仍是新增、名稱用最新
+    assert {x["id"]: x["fields"] for x in c["modified"]} == {"m": ["extra", "phone"], "r": []}
+    assert c["removed"] == []                                                   # b 當天加又移除；r 又回來
+
+
+def test_merge_twice_same_day_keeps_first_changes(cfg, project):
+    _collect(cfg, "2026-12-06")
+    merge.run(cfg, today="2026-12-06")
+    snap = C.read_json(C.SOURCES / "land_agent.json")
+    snap["records"][0]["phone"] = "02-0000-0000"
+    C.write_json(C.SOURCES / "land_agent.json", snap)
+    merge.run(cfg, today="2026-12-06")
+    ch = C.read_json(C.CHANGES / "2026-12-06.json")
+    assert ch["previous_count"] == 0 and len(ch["added"]) == ch["count"]       # 第一次的新增沒被蓋掉
+    assert ch["modified"] == []                                                # 當天新增後又改 → 仍算新增
