@@ -112,9 +112,9 @@ def build(cfg: dict, snapshots: dict[str, dict]) -> tuple[dict[str, dict], list[
             if e["city"] is None and cities:
                 e["city"] = cities.most_common(1)[0][0]
 
-    # 3. 專業名冊 → 事務所
+    # 3. 名冊類（roster 及其他輸出 records 的類型）→ 事務所／公司
     for key, snap in snapshots.items():
-        if snap.get("type") != "roster":
+        if snap.get("type") in ("gcis_company", "ur_cases") or "records" not in snap:
             continue
         role = inds[key]["role"]
         for r in snap.get("records", []):
@@ -221,9 +221,10 @@ def run(cfg: dict, today: str | None = None) -> dict:
     }
     C.write_json(C.ROOT / "merge.json", summary)
     C.CACHE.mkdir(exist_ok=True)
-    warn = C.CACHE / "collect-warnings.md"
+    warn = "".join((C.CACHE / n).read_text(encoding="utf-8")
+                   for n in ("weekly-warnings.md", "collect-warnings.md") if (C.CACHE / n).exists())
     with open(C.CACHE / "merge-summary.md", "w", encoding="utf-8", newline="\n") as f:
-        f.write(summary_markdown(cfg, summary, ch, warn.read_text(encoding="utf-8") if warn.exists() else ""))
+        f.write(summary_markdown(cfg, summary, ch, warn))
     return summary
 
 

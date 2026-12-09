@@ -72,6 +72,11 @@ guard:
   max_drop_ratio: 0.2   # 比上次少超過 20% 視為異常
   min_records: 0        # 少於這個數視為異常（0＝不檢查）
 
+# 每個產業可設：
+#   type: roster／ur_cases／gcis_company（程式登記的抓取類型，見 urdir/sources/__init__.py 的 COLLECTORS）
+#   schedule: weekly／monthly（預設）／quarterly／manual   排程完整抓取的頻率，見 docs/新增產業.md
+#   guard: {...}                                          覆蓋上面的移除保護門檻
+# 名冊來源可設 format: csv（預設）／xlsx／json，見 docs/新增產業.md「來源格式」
 industries:
   # ── 誰有在做 ──────────────────────────────────────────
   ur_cases:

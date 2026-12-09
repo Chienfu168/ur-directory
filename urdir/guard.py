@@ -16,7 +16,7 @@
 觸發時：
 - 名冊（roster）的單一來源：沿用上次快照中該來源的紀錄，其他來源照常更新。
 - 整個產業：保留上次快照不覆蓋。
-- 兩者都寫進 .cache/collect-warnings.md，資料 PR 內文會顯示。
+- 兩者都寫進 .cache/collect-warnings.md（weekly 寫 weekly-warnings.md），資料 PR 內文會顯示。
 - 確認是真的大量減少時，用 `python -m urdir collect --force` 略過保護。
 """
 from __future__ import annotations

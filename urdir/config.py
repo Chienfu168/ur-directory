@@ -22,8 +22,33 @@ def load_config(path: Path | None = None) -> dict:
         cfg = yaml.safe_load(f)
     for key, ind in cfg.get("industries", {}).items():
         ind.setdefault("enabled", True)
+        ind.setdefault("schedule", "monthly")
+        if ind["schedule"] not in SCHEDULES:
+            raise SystemExit(f"{key} 的 schedule 只能是 {'、'.join(SCHEDULES)}，不是 {ind['schedule']}")
         ind["key"] = key
     return cfg
+
+
+# 各產業完整抓取的頻率。weekly：每週（週一排程）；monthly：每月 2 日；quarterly：1、4、7、10 月的月排程；
+# manual：排程不抓，只能手動 --only。商工登記的「每週異動」（weekly 指令）不受這個設定影響。
+SCHEDULES = ("weekly", "monthly", "quarterly", "manual")
+QUARTER_MONTHS = (1, 4, 7, 10)
+
+
+def due_industries(cfg: dict, run: str, month: int) -> list[str]:
+    """排程這一輪（run＝weekly 或 monthly）要完整抓取的產業。月排程會一併抓 weekly 的產業。"""
+    out = []
+    for key, ind in enabled_industries(cfg).items():
+        sch = ind.get("schedule", "monthly")
+        if run == "weekly":
+            ok = sch == "weekly"
+        elif run == "monthly":
+            ok = sch in ("weekly", "monthly") or (sch == "quarterly" and month in QUARTER_MONTHS)
+        else:
+            raise ValueError(f"run 只能是 weekly 或 monthly：{run}")
+        if ok:
+            out.append(key)
+    return out
 
 
 def enabled_industries(cfg: dict, only: list[str] | None = None) -> dict:

@@ -24,6 +24,9 @@ def main(argv: list[str] | None = None) -> int:
     w = sub.add_parser("weekly", help="只更新上週有異動的公司")
     w.add_argument("--days", type=int, default=7)
     w.add_argument("--force", action="store_true", help="略過移除保護")
+    d = sub.add_parser("due", help="列出這一輪排程該完整抓取的產業（逗號分隔，可能是空的）")
+    d.add_argument("run", choices=["weekly", "monthly"])
+    d.add_argument("--date", help="以這天計算（YYYY-MM-DD，預設今天）")
     sub.add_parser("merge", help="合併快照並產出異動清單")
     sub.add_parser("validate", help="JSON Schema 檢查")
     b = sub.add_parser("build-site", help="產出 site/")
@@ -53,6 +56,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({k: v if isinstance(v, str) else {x: (len(y) if isinstance(y, list) else y) for x, y in v.items()}
                           for k, v in res.items()},
                          ensure_ascii=False, indent=2))
+        return 0
+    if a.cmd == "due":
+        from datetime import date
+        day = date.fromisoformat(a.date) if a.date else date.today()
+        print(",".join(C.due_industries(cfg, a.run, day.month)))
         return 0
     if a.cmd == "merge":
         from .merge import run
