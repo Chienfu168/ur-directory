@@ -8,28 +8,47 @@ publish:
   title: 都更產業名錄
 
 # 角色：對象可同時有多個角色。key 會出現在 API（by-role/<key>.json），發布後不要改名。
+# partner：匯出到平台（ur-promoter-app 產業名錄）的設定；沒有 partner.category 的角色不匯出。
+#   category  平台分類
+#   priority  對象有多個角色時，數字小的當主分類，其餘放進「服務標籤」
+#   tagline   標語範本（選填），可用 {label} {labels} {name} {city} {district} {cases} {people} {extra.欄位}；
+#             用到的值是空的就改用預設（「開業○○」或「○○・N 位執業」）
+# since：第一次發布日；deprecated：停用中（保留至少 6 個月）。兩者都會出現在同步索引。
 roles:
   implementer:
     label: 都更實施者
     description: 內政部民間都更事業核定案件中的實施者
+    since: "2026-12-06"
+    partner: {category: 實施者, priority: 10, tagline: "都更實施者・核定 {cases} 案"}
   ur_registered:
     label: 登記都更業
     description: 商工登記有都市更新重建業（H701080）或整建維護業（H701090）
+    since: "2026-12-06"
+    partner: {category: 都更規劃, priority: 20, tagline: 登記都市更新重建／整建維護業}
   ur_named:
     label: 名稱含都更
     description: 公司名稱含「都市更新」「都更」等字樣
+    since: "2026-12-06"
+    partner: {category: 都更規劃, priority: 30, tagline: 都市更新相關公司}
   land_agent:
     label: 地政士
     description: 內政部開業地政士名冊
+    since: "2026-12-06"
+    partner: {category: 地政士, priority: 60}
   appraiser:
     label: 不動產估價師
     description: 各縣市開業不動產估價師名冊
+    since: "2026-12-06"
+    partner: {category: 估價師, priority: 40}
   architect:
     label: 建築師
     description: 內政部建築師開業登記
+    since: "2026-12-06"
+    partner: {category: 建築師, priority: 50}
   broker:
     label: 不動產經紀業
     description: 內政部不動產經紀業備查資料
+    partner: {category: 不動產經紀, priority: 70}
 
 gcis:
   base_url: https://data.gcis.nat.gov.tw/od/data/api
@@ -180,15 +199,7 @@ industries:
 # ── 平台產業名錄匯入檔（ur-promoter-app「相關產業資訊分享」CSV 匯入格式）──
 # 說明見 docs/使用端整合.md「平台 CSV 匯入」。
 partners:
-  # 對象有多個角色時，依序取第一個對到的當「分類」，其餘放進「服務標籤」
-  category_by_role:
-    implementer: 實施者
-    ur_registered: 都更規劃
-    ur_named: 都更規劃
-    appraiser: 估價師
-    architect: 建築師
-    land_agent: 地政士
-    broker: 不動產經紀
+  # 分類、主分類順序、標語範本改寫在各角色的 partner（舊寫法 category_by_role 仍支援）
   kinds: [company, office]   # 只匯出公司與事務所；都市更新會、政府機關、查不到統編的組織不匯
   region_tai: true          # 地區寫「台北市」而不是「臺北市」，跟平台現有資料一致
   status: 已上架

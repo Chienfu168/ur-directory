@@ -47,6 +47,8 @@ def test_sync_files_are_sliced_and_stable(cfg, project):
     idx = json.loads((out / "v1" / "sync" / "index.json").read_text(encoding="utf-8"))
     roles = {i["role"]: i for i in idx["industries"]}
     assert "implementer" in roles and "land_agent" in roles
+    assert roles["appraiser"]["partner_category"] == "估價師"
+    assert roles["appraiser"]["since"] == "2026-12-06" and roles["appraiser"]["deprecated"] is False
     ents = C.read_jsonl(C.DATA / "entities.jsonl")
     for role, ind in roles.items():
         assert ind["count"] == sum(1 for e in ents if role in e["roles"])

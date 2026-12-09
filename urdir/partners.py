@@ -48,24 +48,60 @@ def _source_url(e: dict, srcs: dict[str, list[dict]]) -> str:
     return ""
 
 
-def _categories(e: dict, order: dict[str, str]) -> list[str]:
-    cats = []
-    for role, label in order.items():
-        if role in e["roles"] and label not in cats:
-            cats.append(label)
-    return cats
+def role_partner(cfg: dict) -> dict[str, dict]:
+    """各角色的平台設定：{角色: {category, priority, tagline}}，依 priority 排序。
+
+    來源（後者覆蓋前者）：
+    1. 舊寫法 partners.category_by_role（依列出順序給 priority 10、20、30…）
+    2. roles.<角色>.partner: {category, priority, tagline}
+    沒有 category 的角色不匯出到平台。"""
+    out: dict[str, dict] = {}
+    legacy = (cfg.get("partners") or {}).get("category_by_role") or {}
+    for i, (role, cat) in enumerate(legacy.items()):
+        out[role] = {"category": cat, "priority": (i + 1) * 10}
+    for i, (role, rc) in enumerate(cfg["roles"].items()):
+        p = rc.get("partner")
+        if p:
+            out[role] = out.get(role, {"priority": 1000 + i}) | {k: v for k, v in p.items() if v is not None}
+    return dict(sorted(((r, v) for r, v in out.items() if v.get("category")),
+                       key=lambda kv: (kv[1].get("priority", 1000), kv[0])))
 
 
-def _tagline(e: dict, role_labels: dict) -> str:
-    st = e.get("stats")
-    if st:
-        return f"都更實施者・核定 {st['cases_approved']} 案"
-    if "ur_registered" in e["roles"]:
-        return "登記都市更新重建／整建維護業"
-    if "ur_named" in e["roles"]:
-        return "都市更新相關公司"
+def _categories(e: dict, rp: dict[str, dict]) -> tuple[list[str], str | None]:
+    """回傳（分類清單, 主角色）；主角色＝priority 最小、且有分類的角色。"""
+    cats, primary = [], None
+    for role, p in rp.items():
+        if role in e["roles"]:
+            primary = primary or role
+            if p["category"] not in cats:
+                cats.append(p["category"])
+    return cats, primary
+
+
+class _Missing(dict):
+    def __missing__(self, key):
+        raise KeyError(key)
+
+
+def _tagline(e: dict, role_labels: dict, primary: str | None = None, rp: dict | None = None) -> str:
+    """有範本就套主角色的 tagline 範本；範本用到的值是空的，就退回預設規則。
+
+    範本可用：{label} 主角色名稱、{labels} 全部角色名稱、{name} {city} {district}、
+    {cases} 核定案件數、{people} 執業人數、{extra.欄位} 產業特有欄位。"""
+    tpl = ((rp or {}).get(primary) or {}).get("tagline")
     people = e.get("people") or []
     labels = "、".join(dict.fromkeys(role_labels.get(r, r) for r in e["roles"]))
+    if tpl:
+        ctx = {"label": role_labels.get(primary, primary), "labels": labels, "name": e.get("name"),
+               "city": e.get("city"), "district": e.get("district"),
+               "cases": (e.get("stats") or {}).get("cases_approved"), "people": len(people) or None}
+        ctx |= {f"extra.{k}": v for k, v in (e.get("extra") or {}).items()}
+        ctx = {k: v for k, v in ctx.items() if v not in (None, "")}
+        try:
+            return tpl.replace("{extra.", "{extra_").format_map(
+                _Missing({k.replace("extra.", "extra_"): v for k, v in ctx.items()}))
+        except (KeyError, ValueError, IndexError):
+            pass
     if len(people) > 1:
         return f"{labels}・{len(people)} 位執業"
     return f"開業{labels}" if labels else ""
@@ -103,7 +139,7 @@ def build_rows(cfg: dict, ents: list[dict], data_date: str, date_of=None) -> lis
 
     date_of(e)：核對日與簡介擷取日改用每筆自己的日期（同步檔用 updated_at，內容沒變就不會變）。"""
     pc = cfg["partners"]
-    order = pc["category_by_role"]
+    rp = role_partner(cfg)
     role_labels = {k: v["label"] for k, v in cfg["roles"].items()}
     srcs = _source_urls(cfg)
     tai = pc.get("region_tai", True)
@@ -112,7 +148,7 @@ def build_rows(cfg: dict, ents: list[dict], data_date: str, date_of=None) -> lis
     name_count = Counter(e["name"] for e in ents)
     rows = []
     for e in ents:
-        cats = _categories(e, order)
+        cats, primary = _categories(e, rp)
         if not cats:
             continue
         name = e["name"]
@@ -125,7 +161,7 @@ def build_rows(cfg: dict, ents: list[dict], data_date: str, date_of=None) -> lis
             "名稱": name,
             "分類": cats[0],
             "地區": _tai((e["city"] or "") + (e["district"] or ""), tai),
-            "標語": _tagline(e, role_labels),
+            "標語": _tagline(e, role_labels, primary, rp),
             "簡介": _description(e, role_labels, d),
             "聯絡人": people[0]["name"] if len(people) == 1 else "",
             "電話": e.get("phone") or "",

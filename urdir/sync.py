@@ -15,8 +15,12 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import quote
 
+import logging
+
 from . import config as C
 from .normalize import name_key
+
+log = logging.getLogger(__name__)
 
 SYNC_VERSION = 1
 FINGERPRINT_SKIP = {"updated_at"}
@@ -46,9 +50,10 @@ def slice_hash(records: list[dict]) -> str:
 def write_all(cfg: dict, ents: list[dict], data_date: str, generated_at: str, out: Path, base_url: str) -> dict:
     """寫 v1/sync/ 全部檔案，回傳 index 內容（同時寫入 v1/sync/index.json）。"""
     sync_dir = out / "v1" / "sync"
-    partner_rows = {}
+    partner_rows, rp = {}, {}
     if cfg.get("partners"):
-        from .partners import build_rows
+        from .partners import build_rows, role_partner
+        rp = role_partner(cfg)
         for r in build_rows(cfg, ents, data_date, date_of=lambda e: e["updated_at"]):
             partner_rows[r["_id"]] = {k: v for k, v in r.items() if not k.startswith("_")}
 
@@ -78,8 +83,12 @@ def write_all(cfg: dict, ents: list[dict], data_date: str, generated_at: str, ou
             cities.append({"city": city, "count": len(recs), "hash": h, "url": base_url + quote(rel)})
         industries.append({"role": role, "label": rc["label"], "description": rc.get("description"),
                            "count": sum(c["count"] for c in cities),
-                           "partner_category": (cfg.get("partners") or {}).get("category_by_role", {}).get(role),
+                           "partner_category": (rp.get(role) or {}).get("category"),
+                           "since": str(rc["since"]) if rc.get("since") else None,
+                           "deprecated": bool(rc.get("deprecated", False)),
                            "cities": cities})
+        if not rp.get(role) and cfg.get("partners"):
+            log.warning("角色 %s（%s）沒有設定 partner.category，不會匯出到平台", role, rc["label"])
 
     index = {
         "sync_version": SYNC_VERSION,

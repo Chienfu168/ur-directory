@@ -87,3 +87,40 @@ def test_write_all_changes_and_split(cfg, project):
     assert by_name["御福都市更新股份有限公司"]["簡介"] == ""      # 修改：只有事實欄位
     assert by_name["已歇業地政士事務所"]["狀態"] == "已下架"
     assert by_name["已歇業地政士事務所"]["名錄ID"] == "of-ffffffffff"
+
+
+def _ent(**kw):
+    e = {"id": "of-x", "kind": "office", "name": "甲事務所", "roles": ["appraiser"], "city": "臺北市",
+         "district": "大安區", "address": None, "phone": None, "fax": None, "tax_id": None, "company": None,
+         "people": [], "stats": None, "sources": [], "updated_at": "2026-12-06"}
+    return e | kw
+
+
+def test_role_partner_settings_and_legacy():
+    from urdir.partners import role_partner
+    cfg = {"partners": {"category_by_role": {"a": "甲", "b": "乙"}},
+           "roles": {"a": {"label": "A"}, "b": {"label": "B", "partner": {"priority": 5}},
+                     "c": {"label": "C", "partner": {"category": "丙"}}, "d": {"label": "D"}}}
+    rp = role_partner(cfg)
+    assert list(rp) == ["b", "a", "c"]                     # b 改成 5 排最前；d 沒分類不匯出
+    assert rp["b"]["category"] == "乙" and rp["c"]["priority"] == 1002
+
+
+def test_tagline_template_and_fallback(cfg):
+    from urdir.partners import _tagline, role_partner
+    labels = {k: v["label"] for k, v in cfg["roles"].items()}
+    rp = role_partner(cfg)
+    rp["appraiser"] = rp["appraiser"] | {"tagline": "{city}{label}・{extra.grade}等"}
+    assert _tagline(_ent(extra={"grade": "甲"}), labels, "appraiser", rp) == "臺北市不動產估價師・甲等"
+    # 範本用到的值沒有 → 預設規則
+    assert _tagline(_ent(), labels, "appraiser", rp) == "開業不動產估價師"
+    two = _ent(people=[{"name": "甲", "role": "appraiser"}, {"name": "乙", "role": "appraiser"}])
+    assert _tagline(two, labels, "appraiser", rp) == "不動產估價師・2 位執業"
+    imp = _ent(roles=["implementer"], stats={"cases_approved": 3})
+    assert _tagline(imp, labels, "implementer", rp) == "都更實施者・核定 3 案"
+
+
+def test_role_without_category_not_exported(cfg, project):
+    cfg["roles"]["appraiser"].pop("partner")
+    rows = build_rows(cfg, _ents(cfg), "2026-12-06")
+    assert rows and all(r["分類"] != "估價師" for r in rows)
