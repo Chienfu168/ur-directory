@@ -1,0 +1,116 @@
+name: 更新資料
+
+# 每週一：只更新商工登記有異動的公司
+# 每月 1 日：全部產業完整抓取（含 --broad 加掃建設公司）
+# 結果開成 PR，人工審核後合併才會發布。
+on:
+  schedule:
+    - cron: "30 22 * * 0"  # 週一 06:30（臺灣）→ 每週異動
+    - cron: "0 18 1 * *"   # 每月 2 日 02:00（臺灣）→ 完整
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "weekly＝只更新異動公司；full＝全部產業完整抓取"
+        type: choice
+        options: [weekly, full]
+        default: weekly
+      only:
+        description: "（full 用）只抓這些產業，逗號分隔，空白＝全部"
+        required: false
+      broad:
+        description: "（full 用）加掃約 4 萬家建設公司（耗時數小時）"
+        type: boolean
+        default: false
+      force:
+        description: "略過移除保護（確認來源真的大量減少時才勾）"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: 決定模式
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+            echo "broad=${{ inputs.broad }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 18 1 * *" ]; then
+            echo "mode=full" >> "$GITHUB_OUTPUT"
+            echo "broad=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=weekly" >> "$GITHUB_OUTPUT"
+            echo "broad=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 快取加掃進度
+        uses: actions/cache@v4
+        with:
+          path: .cache/broad_items.json
+          key: broad-${{ github.run_id }}
+          restore-keys: broad-
+
+      - name: 每週異動
+        if: steps.mode.outputs.mode == 'weekly'
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          [ "$FORCE" = "true" ] && args+=(--force)
+          python -m urdir weekly "${args[@]}"
+
+      - name: 完整抓取
+        if: steps.mode.outputs.mode == 'full'
+        env:
+          ONLY: ${{ inputs.only }}
+          BROAD: ${{ steps.mode.outputs.broad }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          [ -n "$ONLY" ] && args+=(--only "$ONLY")
+          [ "$BROAD" = "true" ] && args+=(--broad)
+          [ "$FORCE" = "true" ] && args+=(--force)
+          python -m urdir collect "${args[@]}"
+
+      - run: python -m urdir merge
+      - run: python -m urdir validate
+
+      - name: 整理 PR 內容
+        id: pr
+        run: |
+          echo "date=$(date +%F)" >> "$GITHUB_OUTPUT"
+          {
+            echo 'body<<EOF_BODY'
+            cat .cache/merge-summary.md
+            echo
+            echo "模式：${{ steps.mode.outputs.mode }}（broad=${{ steps.mode.outputs.broad }}），執行：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo 'EOF_BODY'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: 開資料 PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data/update
+          delete-branch: true
+          add-paths: data/**
+          commit-message: "資料更新 ${{ steps.pr.outputs.date }}（${{ steps.mode.outputs.mode }}）"
+          title: "資料更新 ${{ steps.pr.outputs.date }}（${{ steps.mode.outputs.mode }}）"
+          body: ${{ steps.pr.outputs.body }}
+          labels: data
