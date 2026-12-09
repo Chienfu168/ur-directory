@@ -1,0 +1,6 @@
+PermitDate1,PermitNo1,PermitDate2,PermitNo2,Name_of_Broking_Agency,location,organizational_type,BusinessAdministrationNumber,Profit-registrationNo,Franchising_Name_of_franchising_company,businessitems_real_estate_broking,businessitems_rea1_estate_selling,Operating_foreign_real_estate_broking_or_selling,Principal_Name,Date
+1100101,府地價1100000001,,,旺群建設股份有限公司,臺北市中正區重慶南路1段1號,公司,11111111,,,N,Y,N,王小明,20260701
+1050301,府地價1050000002,,,甲山不動產仲介經紀有限公司,台北市大安區復興南路一段1號2樓,公司,12345670,,,Y,N,N,林甲山,20260701
+1050302,府地價1050000003,,,甲山不動產仲介經紀有限公司,臺北市信義區松仁路2號,公司,12345670,,某加盟總部,Y,N,N,林甲山,20260701
+990815,府地籍0990000004,,,乙水不動產仲介經紀商,臺中縣豐原市中正路3號,商號,2345678 1,中市商字第1號,,Y,Y,N,陳乙水,20260701
+1120520,高市地價1120000005,,,丙川不動產經紀社,高雄市苓雅區四維三路4號,商號,,,,Y,N,N,黃丙川,20260701

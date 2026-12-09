@@ -60,6 +60,21 @@ def test_roster_default_city_and_big5(cfg):
     assert rows[0]["person"] == "賴江湖" and rows[0]["city"] == "彰化縣"
 
 
+def test_roster_broker_tax_id(cfg):
+    ind = cfg["industries"]["broker"]
+    rows = parse_roster(fixture_bytes("broker.csv"), ind["sources"][0])
+    assert len(rows) == 5
+    by = {r["office"]: r for r in rows}
+    assert by["甲山不動產仲介經紀有限公司"]["tax_id"] == "12345670"
+    assert by["乙水不動產仲介經紀商"]["tax_id"] == "23456781"  # 夾空白也取得到
+    assert by["乙水不動產仲介經紀商"]["city"] == "臺中市"   # 舊縣名轉新
+    assert by["丙川不動產經紀社"]["tax_id"] is None
+    assert all(r["person"] is None and r["license_no"] is None for r in rows)
+    # 沒設 tax_id 欄位的名冊，紀錄不多出這個鍵（快照維持原樣）
+    arch = cfg["industries"]["architect"]["sources"][0]
+    assert "tax_id" not in parse_roster(fixture_bytes("architect.csv", "cp950"), arch)[0]
+
+
 def test_roster_column_mismatch(cfg):
     src = dict(cfg["industries"]["architect"]["sources"][0], columns={"person": "不存在的欄位"})
     with pytest.raises(ValueError, match="欄位對不上"):
