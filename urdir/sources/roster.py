@@ -33,7 +33,8 @@ def _names(spec) -> list[str]:
 
 
 def _keep(row: dict, filters: list[dict]) -> bool:
-    """filters 全部成立才保留。每條：{column, in: [...]} / {column, not_in: [...]} / {column, not_empty: true}。"""
+    """filters 全部成立才保留。每條：{column, in: [...]} / {column, not_in: [...]} / {column, not_empty: true}
+    / {column, regex: "^4100"}（re.search，部分符合即可）。"""
     for f in filters:
         v = clean(row.get(f["column"])) or ""
         if "in" in f and v not in [str(x) for x in f["in"]]:
@@ -41,6 +42,8 @@ def _keep(row: dict, filters: list[dict]) -> bool:
         if "not_in" in f and v in [str(x) for x in f["not_in"]]:
             return False
         if f.get("not_empty") and not v:
+            return False
+        if "regex" in f and not re.search(f["regex"], v):
             return False
     return True
 

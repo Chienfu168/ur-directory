@@ -54,6 +54,14 @@ roles:
       priority: 70
       tagline: "不動產經紀業（{extra.services}）"     # services 沒值時退回預設標語
       description: ["負責人 {extra.representative}。", "加盟品牌：{extra.franchise}。"]  # 缺值的那行略過
+  contractor:
+    label: 建築工程業
+    description: 商工登記主要行業為「建築工程業」（行業代號 4100）的公司
+    since: "2026-12-10"
+    partner:
+      category: 營造工程
+      priority: 80
+      tagline: 建築工程業
 
 gcis:
   base_url: https://data.gcis.nat.gov.tw/od/data/api
@@ -222,6 +230,54 @@ industries:
           businessitems_real_estate_broking: {"Y": 仲介, "N": ""}
           businessitems_rea1_estate_selling: {"Y": 代銷, "N": ""}
           Operating_foreign_real_estate_broking_or_selling: {"Y": 國外不動產, "N": ""}
+
+  contractor:
+    label: 建築工程業
+    type: roster
+    enabled: true
+    role: contractor
+    # 2026-12-10 查證：政府開放資料沒有全國「營造業登記名冊」（登記證號、甲乙丙等級）。
+    # 改用經濟部依地區切分的「公司登記資料－E營造及工程業」（全國約 22.8 萬家，含裝修、機電等），
+    # 只收主要行業（行業代號第一個）是 4100xx 建築工程業、核准設立的公司，約 5,600 家。用統編併入既有公司。
+    # 第一個來源（六都）約 46 MB。
+    sources:
+      - name: 六都公司登記資料－E營造及工程業
+        provider: 經濟部商業發展署
+        dataset: https://data.gov.tw/dataset/166156
+        url: https://data.gcis.nat.gov.tw/od/file?oid=878A8B5A-D78A-4801-A5B7-3802437C443E
+        columns: &gcis_e_columns
+          office: 公司名稱
+          address: 公司地址
+          tax_id: 統一編號
+          extra:
+            capital: 資本總額
+        filters: &gcis_e_filters
+          - {column: 登記狀態, in: [核准設立]}
+          - {column: 行業代號（財政資訊中心匯入）, regex: "^4100"}   # 第一個代碼＝主要行業
+      - name: 北臺灣（排除六都）公司登記資料－E營造及工程業
+        provider: 經濟部商業發展署
+        dataset: https://data.gov.tw/dataset/145492
+        url: https://data.gcis.nat.gov.tw/od/file?oid=4684110C-CE82-462F-9B6A-5FD389139131
+        columns: *gcis_e_columns
+        filters: *gcis_e_filters
+      - name: 中臺灣（排除六都）公司登記資料－E營造及工程業
+        provider: 經濟部商業發展署
+        dataset: https://data.gov.tw/dataset/145491
+        url: https://data.gcis.nat.gov.tw/od/file?oid=D6FA33EF-5179-4763-8F14-328CCBC9C058
+        columns: *gcis_e_columns
+        filters: *gcis_e_filters
+      - name: 南臺灣（排除六都）公司登記資料－E營造及工程業
+        provider: 經濟部商業發展署
+        dataset: https://data.gov.tw/dataset/145485
+        url: https://data.gcis.nat.gov.tw/od/file?oid=E785EB32-C79A-4241-A360-3371B9B58045
+        columns: *gcis_e_columns
+        filters: *gcis_e_filters
+      - name: 東臺灣（排除六都）公司登記資料－E營造及工程業
+        provider: 經濟部商業發展署
+        dataset: https://data.gov.tw/dataset/145484
+        url: https://data.gcis.nat.gov.tw/od/file?oid=135D87C4-23A9-4DF1-AB29-ED12AE54C731
+        columns: *gcis_e_columns
+        filters: *gcis_e_filters
 
 # ── 平台產業名錄匯入檔（ur-promoter-app「相關產業資訊分享」CSV 匯入格式）──
 # 說明見 docs/使用端整合.md「平台 CSV 匯入」。

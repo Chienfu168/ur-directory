@@ -154,3 +154,11 @@ def test_repair_names_in_collect_and_lookup_failure(cfg):
     assert ok["sources"][0]["names_repaired"] == 1 and ok["sources"][0]["names_unrepaired"] == []
     bad = collect_roster(ind, client, Broken({}))                      # 查詢失敗：保留原名、來源照常
     assert bad["sources"][0]["count"] == 5 and bad["sources"][0]["names_unrepaired"] == ["乙?不動產仲介經紀商"]
+
+
+def test_contractor_regex_filter(cfg):
+    srcs = cfg["industries"]["contractor"]["sources"]
+    assert all(s["filters"] == srcs[0]["filters"] for s in srcs)       # YAML 錨點共用設定
+    rows = parse_roster(fixture_bytes("gcis_e.csv"), srcs[0])
+    assert [r["office"] for r in rows] == ["旺群建設股份有限公司", "甲木營造有限公司"]
+    assert rows[1]["tax_id"] == "44445555" and rows[1]["city"] == "臺中市"

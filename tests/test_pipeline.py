@@ -18,6 +18,9 @@ def _files(cfg):
         ind["architect"]["sources"][0]["url"]: fixture_bytes("architect.csv", "cp950"),
         ind["broker"]["sources"][0]["url"]: fixture_bytes("broker.csv"),
     }
+    header_only = fixture_bytes("gcis_e.csv").split(b"\n")[0] + b"\n"
+    for i, src in enumerate(ind["contractor"]["sources"]):
+        files[src["url"]] = fixture_bytes("gcis_e.csv") if i == 0 else header_only
     for s in ind["appraiser"]["sources"]:
         files[s["url"]] = fixture_bytes("appraiser_tc.csv") if s["name"].startswith("臺中市") else b""
     return files
@@ -46,7 +49,7 @@ def test_full_pipeline(cfg, project):
 
     # 旺群：實施者（2 案）且以統編合併
     wq = ents["co-11111111"]
-    assert wq["roles"] == ["broker", "implementer"]  # 經紀業名冊用統編併進同一家公司
+    assert wq["roles"] == ["broker", "contractor", "implementer"]  # 經紀業、建築工程業都用統編併進同一家公司
     assert wq["company"]["representative"] == "王小明"
     assert wq["stats"]["cases_approved"] == 2
     assert wq["stats"]["case_cities"] == {"新北市": 1, "臺北市": 1}
@@ -66,6 +69,10 @@ def test_full_pipeline(cfg, project):
                                        "services": "仲介"}}
     assert "extra" not in office_like(ents)  # 沒有產業特有欄位的對象不帶 extra 鍵
     assert ents["co-23456781"]["name"] == "乙水不動產仲介經紀商"
+    # 建築工程業：只收主要行業 4100 且核准設立；裝修為主、已解散的不收
+    jm = ents["co-44445555"]
+    assert jm["roles"] == ["contractor"] and jm["extra"] == {"contractor": {"capital": "30000000"}}
+    assert "co-55556666" not in ents and "co-66667777" not in ents
     bing = next(e for e in ents.values() if e["name"] == "丙川不動產經紀社")
     assert bing["kind"] == "office" and bing["tax_id"] is None
     office = next(e for e in ents.values() if e["name"] == "力文聯合事務所")
