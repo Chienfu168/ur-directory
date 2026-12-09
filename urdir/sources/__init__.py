@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import logging
+from dataclasses import dataclass, field
 from datetime import date
+from typing import Callable
 
 from .. import config as C
 from .. import guard as G
@@ -24,17 +26,21 @@ def _save(key: str, ind: dict, body: dict, today: str) -> None:
     C.write_json(snapshot_path(key), snap)
 
 
-WARNINGS = "collect-warnings.md"
+WARNINGS = "collect-warnings.md"          # collect（完整抓取）
+WEEKLY_WARNINGS = "weekly-warnings.md"    # weekly（商工登記每週異動）；merge 兩個都讀
 
 
-def write_warnings(today: str, warnings: list[str]) -> None:
-    """抓取警告寫到 .cache/collect-warnings.md，merge 會放進資料 PR 內文。沒有警告就刪掉舊檔。"""
-    path = C.CACHE / WARNINGS
+def write_warnings(today: str, warnings: list[str], name: str = WARNINGS) -> None:
+    """抓取警告寫到 .cache/<name>，merge 會放進資料 PR 內文。沒有警告就刪掉舊檔。
+
+    weekly 與 collect 各寫各的檔，同一輪先後執行（每週排程）也不會互相蓋掉。"""
+    path = C.CACHE / name
     if not warnings:
         path.unlink(missing_ok=True)
         return
     C.CACHE.mkdir(parents=True, exist_ok=True)
-    lines = [f"### ⚠ 抓取警告（{today}）", ""] + [f"- {w}" for w in warnings] + ["", ""]
+    title = "抓取警告" if name == WARNINGS else "每週異動警告"
+    lines = [f"### ⚠ {title}（{today}）", ""] + [f"- {w}" for w in warnings] + ["", ""]
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
 
@@ -45,6 +51,49 @@ def _guard_industry(cfg: dict, key: str, ind: dict, body: dict, prev: dict | Non
     reason = G.check(G.snapshot_count(prev), G.snapshot_count(body) or 0, G.settings(cfg, ind))
     if reason:
         raise G.GuardTripped(f"{reason}；保留 {(prev or {}).get('fetched_at')} 的快照（確認無誤可用 --force）")
+
+
+@dataclass
+class Job:
+    """一個產業抓取時可用的東西。抓取函式回傳快照內容（dict），筆數由 count 決定。"""
+    cfg: dict
+    key: str
+    ind: dict
+    client: HttpClient
+    gcis: Gcis
+    prev: dict | None
+    broad: bool = False
+    force: bool = False
+    warnings: list[str] = field(default_factory=list)
+
+
+# 產業類型登記表：type → 抓取函式。新類型寫一個函式加 @register("類型")，不用改 collect()。
+# 輸出 {"records": [...]} 的類型（像 roster）會走名冊的合併與移除保護，不用改 merge.py。
+COLLECTORS: dict[str, Callable[[Job], dict]] = {}
+
+
+def register(type_name: str):
+    def deco(fn):
+        COLLECTORS[type_name] = fn
+        return fn
+    return deco
+
+
+@register("roster")
+def _roster(job: Job) -> dict:
+    body = collect_roster(job.ind, job.client)
+    job.warnings += [f"{job.key}／{w}" for w in G.apply_roster(job.cfg, job.ind, body, job.prev, job.force)]
+    return body
+
+
+@register("ur_cases")
+def _ur_cases(job: Job) -> dict:
+    return collect_ur_cases(job.ind, job.client, job.gcis, job.prev or {})
+
+
+@register("gcis_company")
+def _gcis_company(job: Job) -> dict:
+    return collect_companies(job.ind, job.gcis, broad=job.broad)
 
 
 def collect(cfg: dict, only: list[str] | None = None, broad: bool = False,
@@ -61,23 +110,15 @@ def collect(cfg: dict, only: list[str] | None = None, broad: bool = False,
     for key, ind in C.enabled_industries(cfg, only).items():
         log.info("== %s（%s）", key, ind.get("label"))
         prev = C.read_json(snapshot_path(key))
+        job = Job(cfg, key, ind, client, gcis, prev, broad, force)
         try:
-            t = ind["type"]
-            if t == "roster":
-                body = collect_roster(ind, client)
-                warnings += [f"{key}／{w}" for w in G.apply_roster(cfg, ind, body, prev, force)]
-                n = len(body["records"])
-            elif t == "ur_cases":
-                body = collect_ur_cases(ind, client, gcis, C.read_json(snapshot_path(key), {}))
-                n = len(body["cases"])
-            elif t == "gcis_company":
-                body = collect_companies(ind, gcis, broad=broad)
-                n = len(body["companies"])
-            else:
-                raise ValueError(f"不認得的產業類型：{t}")
+            fn = COLLECTORS.get(ind["type"])
+            if fn is None:
+                raise ValueError(f"不認得的產業類型：{ind['type']}（可用：{', '.join(sorted(COLLECTORS))}）")
+            body = fn(job)
             _guard_industry(cfg, key, ind, body, prev, force)
             _save(key, ind, body, today)
-            result[key] = n
+            result[key] = G.snapshot_count(body) or 0
         except G.GuardTripped as e:
             log.error("%s 觸發移除保護：%s", key, e)
             result[key] = f"保護：{e}"
@@ -86,6 +127,7 @@ def collect(cfg: dict, only: list[str] | None = None, broad: bool = False,
             log.error("%s 抓取失敗：%s", key, e)
             result[key] = f"失敗：{e}"
             warnings.append(f"{key}：抓取失敗（{e}），沿用上次快照")
+        warnings += job.warnings
     write_warnings(today, warnings)
     return result
 
@@ -110,5 +152,5 @@ def weekly(cfg: dict, days: int = 7, gcis: Gcis | None = None, today: str | None
             continue
         _save(key, ind, body, today)
         result[key] = summary
-    write_warnings(today, warnings)
+    write_warnings(today, warnings, WEEKLY_WARNINGS)
     return result

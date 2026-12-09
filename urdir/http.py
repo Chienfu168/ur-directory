@@ -51,7 +51,7 @@ class HttpClient:
         self._last = time.monotonic()
 
     def get_bytes(self, url: str, params: dict | None = None) -> bytes:
-        full = f"{url}?{build_query(params)}" if params else url
+        full = f"{url}{'&' if '?' in url else '?'}{build_query(params)}" if params else url
         err: Exception | None = None
         for attempt in range(self.retries):
             self._wait()

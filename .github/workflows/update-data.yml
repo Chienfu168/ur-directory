@@ -1,7 +1,8 @@
 name: 更新資料
 
-# 每週一：只更新商工登記有異動的公司
-# 每月 1 日：全部產業完整抓取（含 --broad 加掃建設公司）
+# 每週一：更新商工登記有異動的公司，再完整抓 schedule: weekly 的產業
+# 每月 2 日：完整抓 schedule 是 weekly／monthly 的產業，1、4、7、10 月另含 quarterly（含 --broad 加掃建設公司）
+# 各產業的 schedule 寫在 config/industries.yaml，由 python -m urdir due 算出這一輪要抓哪些
 # 結果開成 PR，人工審核後合併才會發布。
 on:
   schedule:
@@ -15,7 +16,7 @@ on:
         options: [weekly, full]
         default: weekly
       only:
-        description: "（full 用）只抓這些產業，逗號分隔，空白＝全部"
+        description: "（full 用）只抓這些產業，逗號分隔，空白＝全部啟用的產業（不看 schedule）"
         required: false
       broad:
         description: "（full 用）加掃約 4 萬家建設公司（耗時數小時）"
@@ -75,6 +76,11 @@ jobs:
           args=()
           [ "$FORCE" = "true" ] && args+=(--force)
           python -m urdir weekly "${args[@]}"
+          due=$(python -m urdir due weekly)
+          echo "schedule: weekly 的產業：${due:-（無）}"
+          if [ -n "$due" ]; then
+            python -m urdir collect --only "$due" "${args[@]}"
+          fi
 
       - name: 完整抓取
         if: steps.mode.outputs.mode == 'full'
@@ -83,6 +89,11 @@ jobs:
           BROAD: ${{ steps.mode.outputs.broad }}
           FORCE: ${{ inputs.force }}
         run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            ONLY=$(python -m urdir due monthly)
+            echo "這一輪依 schedule 抓：${ONLY:-（無）}"
+            [ -z "$ONLY" ] && exit 0
+          fi
           args=()
           [ -n "$ONLY" ] && args+=(--only "$ONLY")
           [ "$BROAD" = "true" ] && args+=(--broad)

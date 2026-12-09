@@ -1,12 +1,15 @@
 """官方開業名冊（地政士、估價師、建築師、經紀業…）：CSV 下載 → 人員／事務所紀錄。
 
-來源設定：columns（含 extra 產業特有欄位）、filters（只保留符合的列）、map（值轉換）。見 docs/新增產業.md。"""
+來源設定：format（csv／xlsx／json）、columns（含 extra 產業特有欄位）、filters（只保留符合的列）、map（值轉換）。
+見 docs/新增產業.md。"""
 from __future__ import annotations
 
 import csv
 import io
+import json
 import logging
 import re
+from datetime import date, datetime
 
 from ..http import decode_bytes
 from ..normalize import clean, roc_to_iso, split_city
@@ -54,21 +57,108 @@ def _remap(row: dict, maps: dict[str, dict]) -> dict:
     return row
 
 
+def _cell(v) -> str:
+    """Excel 儲存格 → 字串：整數型的小數去掉 .0、日期轉 YYYY-MM-DD、空值成空字串。"""
+    if v is None:
+        return ""
+    if isinstance(v, datetime):
+        return v.date().isoformat()
+    if isinstance(v, date):
+        return v.isoformat()
+    if isinstance(v, float) and v.is_integer():
+        return str(int(v))
+    return str(v)
+
+
+def _flatten(obj: dict, prefix: str = "") -> dict:
+    """JSON 物件攤平：巢狀用「.」接鍵名（{"a": {"b": 1}} → {"a.b": "1"}），陣列用「、」接。"""
+    out = {}
+    for k, v in obj.items():
+        key = f"{prefix}{k}"
+        if isinstance(v, dict):
+            out |= _flatten(v, key + ".")
+        elif isinstance(v, list):
+            out[key] = "、".join(_cell(x) for x in v if x not in (None, ""))
+        else:
+            out[key] = _cell(v)
+    return out
+
+
+def _dig(obj, path: str | None):
+    for part in (path or "").split("."):
+        if part:
+            obj = obj[int(part)] if isinstance(obj, list) else obj[part]
+    return obj
+
+
+def read_rows(data: bytes, src: dict) -> tuple[list[str], list[dict]]:
+    """依來源格式（format: csv／xlsx／json，預設 csv）讀成（欄名, 各列 dict）。"""
+    fmt = src.get("format", "csv")
+    if fmt == "csv":
+        reader = csv.DictReader(io.StringIO(decode_bytes(data, src.get("encoding"))))
+        names = [(f or "").strip() for f in (reader.fieldnames or [])]
+        reader.fieldnames = names
+        return names, list(reader)
+    if fmt == "xlsx":
+        from openpyxl import load_workbook
+        wb = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+        sheet = src.get("sheet", 0)
+        ws = wb[sheet] if isinstance(sheet, str) else wb.worksheets[sheet]
+        it = ws.iter_rows(min_row=int(src.get("header_row", 1)), values_only=True)
+        names = [_cell(v).strip() for v in next(it, [])]
+        rows = []
+        for vals in it:
+            vals = [_cell(v) for v in vals]
+            if any(v.strip() for v in vals):
+                rows.append({n: v for n, v in zip(names, vals) if n})
+        wb.close()
+        return [n for n in names if n], rows
+    if fmt == "json":
+        recs = _dig(json.loads(decode_bytes(data, src.get("encoding"))), src.get("records_path"))
+        if not isinstance(recs, list):
+            raise ValueError(f"{src['name']}：records_path 指到的不是陣列")
+        rows = [_flatten(r) for r in recs if isinstance(r, dict)]
+        return list(dict.fromkeys(k for r in rows for k in r)), rows
+    raise ValueError(f"{src['name']}：不認得的 format {fmt}")
+
+
+def fetch_rows(src: dict, client) -> tuple[list[str], list[dict]]:
+    """下載並讀列。JSON 來源可設 paging 逐頁抓，直到某頁沒資料（或不足一頁）。"""
+    paging = src.get("paging")
+    if not paging:
+        return read_rows(client.get_bytes(src["url"], src.get("params")), src)
+    names, rows = [], []
+    size, step = paging.get("size"), int(paging.get("step", 1))
+    value = int(paging.get("start", 1))
+    for _ in range(int(paging.get("max_pages", 200))):
+        params = dict(src.get("params") or {}) | {paging["param"]: value}
+        if paging.get("size_param") and size:
+            params[paging["size_param"]] = size
+        n, page = read_rows(client.get_bytes(src["url"], params), src)
+        names += [x for x in n if x not in names]
+        rows += page
+        if not page or (size and len(page) < int(size)):
+            return names, rows
+        value += step
+    raise ValueError(f"{src['name']}：超過 max_pages {paging.get('max_pages', 200)} 頁還沒抓完，請調高上限")
+
+
 def parse_roster(data: bytes, src: dict) -> list[dict]:
-    text = decode_bytes(data, src.get("encoding"))
-    reader = csv.DictReader(io.StringIO(text))
-    reader.fieldnames = [(f or "").strip() for f in (reader.fieldnames or [])]
+    return parse_rows(*read_rows(data, src), src)
+
+
+def parse_rows(fieldnames: list[str], rows: list[dict], src: dict) -> list[dict]:
     cols = dict(src["columns"])
     extra = cols.pop("extra", None) or {}
     filters = src.get("filters") or []
     maps = src.get("map") or {}
     used = [n for spec in list(cols.values()) + list(extra.values()) for n in _names(spec)]
     used += [f["column"] for f in filters] + list(maps)
-    missing = [n for n in dict.fromkeys(used) if n not in reader.fieldnames]
+    missing = [n for n in dict.fromkeys(used) if n not in fieldnames]
     if missing:
-        raise ValueError(f"{src['name']} 欄位對不上：缺 {missing}，實際欄位 {reader.fieldnames}")
+        raise ValueError(f"{src['name']} 欄位對不上：缺 {missing}，實際欄位 {fieldnames}")
     out, dropped = [], 0
-    for row in reader:
+    for row in rows:
         if not _keep(row, filters):
             dropped += 1
             continue
@@ -103,7 +193,7 @@ def collect_roster(ind: dict, client) -> dict:
         log.info("下載 %s", src["name"])
         meta = {k: src.get(k) for k in ("name", "provider", "dataset", "url")}
         try:
-            rows = parse_roster(client.get_bytes(src["url"]), src)
+            rows = parse_rows(*fetch_rows(src, client), src)
         except Exception as e:  # 單一來源失敗：記下來，由 guard 決定沿用上次資料
             log.error("  %s 失敗：%s", src["name"], e)
             used.append(meta | {"count": 0, "error": str(e)})
