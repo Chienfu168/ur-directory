@@ -23,9 +23,12 @@ class FakeClient:
 class FakeGcis:
     """模擬 GCIS：companies = {統編: {name, items, status, address...}}。"""
 
-    def __init__(self, companies: dict[str, dict], changed: dict[str, str] | None = None):
+    def __init__(self, companies: dict[str, dict], changed: dict[str, str] | None = None,
+                 businesses: dict[str, str] | None = None):
         self.companies = companies
         self.changed = changed or {}
+        self.businesses = businesses or {}   # 商號 {統編: 名稱}
+        self.lookups = []
 
     def _row(self, tax_id, c):
         return {"Business_Accounting_NO": tax_id, "Company_Name": c["name"],
@@ -54,6 +57,11 @@ class FakeGcis:
     def detail(self, tax_id):
         c = self.companies.get(tax_id)
         return self._row(tax_id, c) if c else None
+
+    def registered_name(self, tax_id):
+        self.lookups.append(tax_id)
+        c = self.companies.get(tax_id)
+        return c["name"] if c else self.businesses.get(tax_id)
 
     def changed_since(self, days, today=None):
         return dict(self.changed)

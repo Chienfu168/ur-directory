@@ -185,7 +185,40 @@ def parse_rows(fieldnames: list[str], rows: list[dict], src: dict) -> list[dict]
     return out
 
 
-def collect_roster(ind: dict, client) -> dict:
+LOST = "?\ufffd"  # 原始檔遺失罕用字時常見的替代字元：半形問號、Unicode 替代字元
+
+
+def repair_names(records: list[dict], gcis) -> tuple[int, list[str]]:
+    """名稱含遺失字元、且有統編的紀錄：查商工登記補回名稱。
+
+    只有登記名稱「把遺失字元當任一字」時完全對得上才換（例「?丞廣告股份有限公司」→「滙丞廣告股份有限公司」），
+    名稱已改過、查不到或查詢失敗就保留原樣。回傳（補正筆數, 沒補到的名稱）。"""
+    fixed, missed, cache = 0, [], {}
+    for r in records:
+        name = r.get("office") or ""
+        if not any(c in name for c in LOST):
+            continue
+        tax = r.get("tax_id")
+        if not tax:
+            missed.append(name)
+            continue
+        if tax not in cache:
+            try:
+                cache[tax] = gcis.registered_name(tax)
+            except Exception as e:  # 查詢失敗不影響整個來源
+                log.warning("  查 %s（%s）登記名稱失敗：%s", name, tax, e)
+                cache[tax] = None
+        real = cache[tax]
+        pattern = "".join("." if c in LOST else re.escape(c) for c in name)
+        if real and re.fullmatch(pattern, real):
+            r["office"] = real
+            fixed += 1
+        else:
+            missed.append(name)
+    return fixed, missed
+
+
+def collect_roster(ind: dict, client, gcis=None) -> dict:
     records, used = [], []
     for src in ind["sources"]:
         if src.get("enabled", True) is False:
@@ -199,6 +232,10 @@ def collect_roster(ind: dict, client) -> dict:
             used.append(meta | {"count": 0, "error": str(e)})
             continue
         log.info("  %d 筆", len(rows))
+        if src.get("repair_names") and gcis is not None:
+            fixed, missed = repair_names(rows, gcis)
+            log.info("  名稱補正 %d 筆，沒補到 %d 筆", fixed, len(missed))
+            meta |= {"names_repaired": fixed, "names_unrepaired": sorted(set(missed))}
         records.extend(rows)
         used.append(meta | {"count": len(rows)})
     if used and all(u.get("error") for u in used):

@@ -58,6 +58,21 @@ class Gcis:
         rows = self._get("detail", f"Business_Accounting_NO eq {tax_id}", top=50)
         return rows[0] if rows else None
 
+    def business_detail(self, tax_id: str) -> dict | None:
+        """商業登記（商號、行號）基本資料；沒設定這個 API 或查無回 None。"""
+        if "business" not in self.apis:
+            return None
+        rows = self._get("business", f"President_No eq {tax_id}", top=50)
+        return rows[0] if rows else None
+
+    def registered_name(self, tax_id: str) -> str | None:
+        """依統編查登記名稱：先查公司登記，查無再查商業登記。"""
+        row = self.detail(tax_id)
+        if row and row.get("Company_Name"):
+            return row["Company_Name"]
+        row = self.business_detail(tax_id)
+        return (row or {}).get("Business_Name") or None
+
     def changed_on(self, day: date) -> list[dict]:
         return list(self._paged("changes", f"Change_Of_Approval_Data eq {iso_to_roc7(day)}"))
 
