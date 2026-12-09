@@ -176,6 +176,39 @@ def diff(old: dict[str, dict], new: dict[str, dict], today: str) -> dict:
             "added": added, "modified": modified, "removed": removed}
 
 
+def combine_changes(first: dict, second: dict) -> dict:
+    """同一天第二次以後的更新：把兩次異動合成「當天第一次更新前 → 最新」的異動。
+
+    - 先新增、後修改 → 仍是新增（名稱、角色用最新的）
+    - 先新增、後移除 → 兩邊都不列（當天出現又消失，外部系統不需要知道）
+    - 先移除、後又新增 → 列為修改（fields 空白＝整筆更新）
+    - 兩次都修改 → 欄位取聯集"""
+    added = {x["id"]: x for x in first["added"]}
+    modified = {x["id"]: x for x in first["modified"]}
+    removed = {x["id"]: x for x in first["removed"]}
+    for x in second["added"]:
+        if x["id"] in removed:
+            del removed[x["id"]]
+            # 不知道跟移除前差在哪些欄位：fields 留空，外部系統當整筆更新
+            modified[x["id"]] = {"id": x["id"], "name": x["name"], "fields": []}
+        else:
+            added[x["id"]] = x
+    for x in second["modified"]:
+        if x["id"] in added:
+            added[x["id"]] = added[x["id"]] | {"name": x["name"]}
+        else:
+            prev = modified.get(x["id"], {"fields": []})
+            modified[x["id"]] = x | {"fields": sorted(set(prev["fields"]) | set(x["fields"]))}
+    for x in second["removed"]:
+        if x["id"] in added:
+            del added[x["id"]]
+        else:
+            modified.pop(x["id"], None)
+            removed[x["id"]] = x
+    return {"date": first["date"], "previous_count": first["previous_count"], "count": second["count"],
+            "added": list(added.values()), "modified": list(modified.values()), "removed": list(removed.values())}
+
+
 def write_changes_index() -> None:
     """data/changes/index.json：每次異動的筆數摘要（新到舊）。"""
     items = []
@@ -209,8 +242,9 @@ def run(cfg: dict, today: str | None = None) -> dict:
     C.write_jsonl(C.DATA / "entities.jsonl", rows)
     C.write_jsonl(C.DATA / "cases.jsonl", cases)
     changed = bool(ch["added"] or ch["modified"] or ch["removed"])
-    if changed:
-        C.write_json(C.CHANGES / f"{today}.json", ch)
+    if changed:  # 同一天已經更新過：累加，不覆蓋（外部系統可能還沒讀到前一次）
+        prev_ch = C.read_json(C.CHANGES / f"{today}.json")
+        C.write_json(C.CHANGES / f"{today}.json", combine_changes(prev_ch, ch) if prev_ch else ch)
     write_changes_index()
     roles = Counter(r for e in rows for r in e["roles"])
     summary = {
