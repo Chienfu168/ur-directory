@@ -9,204 +9,14 @@
       "provider": "內政部地政司",
       "dataset": "https://data.gov.tw/dataset/25114",
       "url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/7EBDF5C8-58E7-4393-8C7B-018CFE00642A/resource/21C19CB2-61BF-400C-9CD3-D9E3543BEFE5/download",
+      "names_repaired": 97,
+      "names_unrepaired": [
+        "?國房屋"
+      ],
       "count": 9108
     }
   ],
   "records": [
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?丞廣告股份有限公司",
-      "address": "新北市新店區安興路105號10樓之3",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "50984687",
-      "city": "新北市",
-      "district": "新店區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "顏旭廷",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?信不動產仲介企業社",
-      "address": "臺東縣臺東市漢中街93號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "81390400",
-      "city": "臺東縣",
-      "district": "臺東市",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "簡志修",
-        "franchise": "鴻毅服務股份有限公司(有巢氏房屋)",
-        "org_type": "商號"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?億廣告有限公司",
-      "address": "新北市新莊區中央路576號18樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90568223",
-      "city": "新北市",
-      "district": "新莊區",
-      "extra": {
-        "services": "代銷",
-        "representative": "劉子瑜",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?億物業有限公司",
-      "address": "高雄市前鎮區中華五路939巷38號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "89279484",
-      "city": "高雄市",
-      "district": "前鎮",
-      "extra": {
-        "services": "仲介",
-        "representative": "羅偉瑋",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?全投資有限公司",
-      "address": "臺中市大雅區二和里學府路133號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90119628",
-      "city": "臺中市",
-      "district": "大雅區",
-      "extra": {
-        "services": "仲介",
-        "representative": "彭啟綸",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?凌企業社",
-      "address": "臺南市永康區自強路750巷68弄20號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "00418889",
-      "city": "臺南市",
-      "district": "永康區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "林惠玲",
-        "org_type": "商號"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?匠開發企業社",
-      "address": "桃園市中壢區環中東路874號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "91861935",
-      "city": "桃園市",
-      "district": "中壢區",
-      "extra": {
-        "services": "仲介",
-        "representative": "王馨翎",
-        "franchise": "中信房屋仲介股份有限公司",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?呈不動產開發有限公司",
-      "address": "桃園市桃園區光興里廈門街33號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "96761409",
-      "city": "桃園市",
-      "district": "桃園區",
-      "extra": {
-        "services": "仲介",
-        "representative": "林盈村",
-        "franchise": "創巨國際股份有限公司（永義房屋）",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?和地產有限公司",
-      "address": "屏東縣屏東市勝利東路3號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "94088247",
-      "city": "屏東縣",
-      "district": "屏東市",
-      "extra": {
-        "services": "仲介",
-        "representative": "陳漢璋",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?品不動產經紀有限公司",
-      "address": "苗栗縣竹南鎮大埔里1鄰大埔一街72號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "00214864",
-      "city": "苗栗縣",
-      "district": "竹南鎮",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "高美娟",
-        "franchise": "鴻運通股份有限公司(永慶不動產)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
     {
       "person": null,
       "license_no": null,
@@ -224,742 +34,6 @@
         "representative": "吳坤仁",
         "franchise": "全國不動產經紀股份有限公司",
         "org_type": "商號"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?垚鑫有限公司",
-      "address": "臺中市太平區新城里樹孝路55號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "83221752",
-      "city": "臺中市",
-      "district": "太平區",
-      "extra": {
-        "services": "仲介",
-        "representative": "林恒揚",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?城宏業有限公司",
-      "address": "高雄市新興區南臺路23號3樓之1",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "59158580",
-      "city": "高雄市",
-      "district": "新興區",
-      "extra": {
-        "services": "代銷",
-        "representative": "黃俊豪",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?城開發股份有限公司",
-      "address": "臺中市西屯區協和里安和路33之5號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90281163",
-      "city": "臺中市",
-      "district": "西屯區",
-      "extra": {
-        "services": "代銷",
-        "representative": "戴媛芝",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?塍不動產有限公司",
-      "address": "臺中市西屯區西墩里黎明路3段482號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90087891",
-      "city": "臺中市",
-      "district": "西屯區",
-      "extra": {
-        "services": "仲介",
-        "representative": "黃旭逢",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?大宏業廣告有限公司",
-      "address": "高雄市新興區南臺路23號3樓之1",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "28617890",
-      "city": "高雄市",
-      "district": "新興區",
-      "extra": {
-        "services": "代銷",
-        "representative": "黃俊豪",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?富不動產有限公司",
-      "address": "臺中市北屯區中清路2段138號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "61846141",
-      "city": "臺中市",
-      "district": "北屯區",
-      "extra": {
-        "services": "仲介",
-        "representative": "王呈祥",
-        "franchise": "二十一世紀不動產股份有限公司",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?富不動產經紀有限公司",
-      "address": "臺中市清水區南社里中華路243號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "79951685",
-      "city": "臺中市",
-      "district": "清水區",
-      "extra": {
-        "services": "仲介",
-        "representative": "林雅琪",
-        "franchise": "東森京瑑股份有限公司(原東森房屋股份有限公司)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?寓資產管理股份有限公司",
-      "address": "臺北市中山區八德路2段245號11樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90897581",
-      "city": "臺北市",
-      "district": "中山區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "陳香羽",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?居地產開發有限公司",
-      "address": "臺中市南屯區豐樂里黎明路1段908號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "91095552",
-      "city": "臺中市",
-      "district": "南屯區",
-      "extra": {
-        "services": "仲介",
-        "representative": "王映薇",
-        "franchise": "鴻毅服務股份有限公司(有巢氏房屋)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?展資產顧問有限公司",
-      "address": "新北市三重區中正北路146號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "93672039",
-      "city": "新北市",
-      "district": "三重區",
-      "extra": {
-        "services": "仲介",
-        "representative": "吳世傑",
-        "franchise": "中信房屋仲介股份有限公司",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?巢不動產仲介行",
-      "address": "高雄市鳳山區鳳南一路39巷28號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "13899506",
-      "city": "高雄市",
-      "district": "鳳山區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "戴明星",
-        "org_type": "商號"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?巢資產管理顧問有限公司",
-      "address": "臺南市善化區中華路17號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "60786269",
-      "city": "臺南市",
-      "district": "善化區",
-      "extra": {
-        "services": "仲介",
-        "representative": "張欣銀",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?日不動產有限公司",
-      "address": "臺北市中山區松江路97巷25號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "82978049",
-      "city": "臺北市",
-      "district": "中山區",
-      "extra": {
-        "services": "仲介",
-        "representative": "李美足",
-        "franchise": "住商實業股份有限公司(大家房屋)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?旺不動產有限公司",
-      "address": "高雄市岡山區阿公店路2段50號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "96776091",
-      "city": "高雄市",
-      "district": "岡山區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "李仲恆",
-        "franchise": "台慶國際股份有限公司",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?昌開發建設有限公司",
-      "address": "桃園市八德區霄裡里龍南路267號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90327560",
-      "city": "桃園市",
-      "district": "八德區",
-      "extra": {
-        "services": "仲介",
-        "representative": "李曜任",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?時國際開發有限公司",
-      "address": "臺北市大安區羅斯福路3段125號12樓之4",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "60662540",
-      "city": "臺北市",
-      "district": "大安區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "蔡少昀",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?木地產有限公司",
-      "address": "高雄市苓雅區福德三路89號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "83254802",
-      "city": "高雄市",
-      "district": "苓雅區",
-      "extra": {
-        "services": "仲介",
-        "representative": "鍾怡伶",
-        "franchise": "鴻運通股份有限公司(永慶不動產)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?杺不動產事業有限公司",
-      "address": "高雄市三民區正忠路251號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "94066567",
-      "city": "高雄市",
-      "district": "三民區",
-      "extra": {
-        "services": "仲介",
-        "representative": "賴淑惠",
-        "franchise": "鴻毅服務股份有限公司(有巢氏房屋)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?椐不動產經紀商行",
-      "address": "臺中市清水區鰲峰里大街路62號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "95245933",
-      "city": "臺中市",
-      "district": "清水區",
-      "extra": {
-        "services": "仲介",
-        "representative": "周益群",
-        "org_type": "商號"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?業廣告股份有限公司",
-      "address": "桃園市桃園區中德里永福西街117號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "86529939",
-      "city": "桃園市",
-      "district": "桃園區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "吳政哲",
-        "franchise": "台慶國際股份有限公司",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?璽不動產仲介經紀有限公司",
-      "address": "桃園市桃園區大興西路二段107號、107號2樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "50923373",
-      "city": "桃園市",
-      "district": "桃園區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "趙儀君",
-        "franchise": "創巨國際股份有限公司（永義房屋）",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?田不動產經紀股份有限公司",
-      "address": "臺南市善化區光華路1號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "83271746",
-      "city": "臺南市",
-      "district": "善化區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "吳宗寶",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?發有限公司",
-      "address": "新北市三重區集成路3號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "00209980",
-      "city": "新北市",
-      "district": "三重區",
-      "extra": {
-        "services": "仲介",
-        "representative": "江信宏",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?盛地產企業社",
-      "address": "宜蘭縣壯圍鄉壯五路259號一樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "91141227",
-      "city": "宜蘭縣",
-      "district": "壯圍鄉",
-      "extra": {
-        "services": "仲介",
-        "representative": "莊志仁",
-        "org_type": "商號"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?睿不動產有限公司",
-      "address": "屏東縣內埔鄉東寧村勝利路331號一樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "89132497",
-      "city": "屏東縣",
-      "district": "內埔鄉",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "陳麗珍",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?禮不動產仲介經紀有限公司",
-      "address": "桃園市桃園區永安路501號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "53823172",
-      "city": "桃園市",
-      "district": "桃園區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "趙儀君",
-        "franchise": "鴻運通股份有限公司(永慶不動產)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?禮好宅攻略有限公司",
-      "address": "桃園市中壢區環西路二段201號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "00133568",
-      "city": "桃園市",
-      "district": "中壢區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "趙儀君",
-        "franchise": "鴻運通股份有限公司(永慶不動產)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?禮資產開發有限公司",
-      "address": "桃園市桃園區青溪里中央街321號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "93695949",
-      "city": "桃園市",
-      "district": "桃園區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "趙儀君",
-        "franchise": "鴻運通股份有限公司(永慶不動產)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?翰建設開發有限公司",
-      "address": "桃園市新屋區頭洲里校前一街122巷9號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "83071450",
-      "city": "桃園市",
-      "district": "新屋區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "王?霖",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?裔不動產經紀股份有限公司",
-      "address": "臺中市沙鹿區鹿寮里光華路436號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90289995",
-      "city": "臺中市",
-      "district": "沙鹿區",
-      "extra": {
-        "services": "仲介",
-        "representative": "王威凱",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?誠富地產有限公司",
-      "address": "桃園市龜山區復興一路199號11樓之9",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "89147908",
-      "city": "桃園市",
-      "district": "龜山區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "丁怡傑",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?贏不動產股份有限公司",
-      "address": "臺北市文山區景文街92號6樓之2",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "28191732",
-      "city": "臺北市",
-      "district": "文山區",
-      "extra": {
-        "services": "仲介",
-        "representative": "虞慈貞",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?通投資顧問有限公司",
-      "address": "桃園市中壢區青溪里永能路47號(1樓)",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "83373407",
-      "city": "桃園市",
-      "district": "中壢區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "羅格謙",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?達不動產有限公司",
-      "address": "臺南市新營區東興路296號一樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "83524876",
-      "city": "臺南市",
-      "district": "新營區",
-      "extra": {
-        "services": "仲介",
-        "representative": "林信宏",
-        "franchise": "住商實業股份有限公司(住商不動產)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?雋不動產有限公司",
-      "address": "臺中市沙鹿區光華路115號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "96827296",
-      "city": "臺中市",
-      "district": "沙鹿區",
-      "extra": {
-        "services": "仲介",
-        "representative": "陳秝莛",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?雙企業社",
-      "address": "臺中市太平區宜欣里宜昌路326號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "67978626",
-      "city": "臺中市",
-      "district": "太平區",
-      "extra": {
-        "services": "仲介",
-        "representative": "吳昶俊",
-        "org_type": "商號"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?鼎不動產經紀有限公司",
-      "address": "臺中市北區益華街147號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "13005963",
-      "city": "臺中市",
-      "district": "北區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "王壯臺",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "?鼎地產開發有限公司",
-      "address": "臺中市北屯區梅川東路5段290號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "93562547",
-      "city": "臺中市",
-      "district": "北屯區",
-      "extra": {
-        "services": "仲介",
-        "representative": "謝坤志",
-        "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
     },
@@ -4430,25 +3504,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "世?廣告企劃股份有限公司",
-      "address": "臺中市北區武昌路140之1號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "42884073",
-      "city": "臺中市",
-      "district": "北區",
-      "extra": {
-        "services": "代銷",
-        "representative": "洪宇萱",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "世代房屋不動產有限公司",
       "address": "新北市林口區民富街99號2樓之1",
       "phone": null,
@@ -4597,6 +3652,25 @@
         "services": "仲介",
         "representative": "呂秋河",
         "franchise": "鴻運通股份有限公司(永慶不動產)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "世峯廣告企劃股份有限公司",
+      "address": "臺中市北區武昌路140之1號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "42884073",
+      "city": "臺中市",
+      "district": "北區",
+      "extra": {
+        "services": "代銷",
+        "representative": "洪宇萱",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -8032,6 +7106,26 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
+      "office": "亘富不動產有限公司",
+      "address": "臺中市北屯區中清路2段138號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "61846141",
+      "city": "臺中市",
+      "district": "北屯區",
+      "extra": {
+        "services": "仲介",
+        "representative": "王呈祥",
+        "franchise": "二十一世紀不動產股份有限公司",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
       "office": "亞伯拉罕房地產有限公司",
       "address": "臺中市沙鹿區三鹿里保成五街130巷13號1樓",
       "phone": null,
@@ -11198,6 +10292,25 @@
       "extra": {
         "services": "仲介、代銷",
         "representative": "王家清",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "众垚鑫有限公司",
+      "address": "臺中市太平區新城里樹孝路55號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "83221752",
+      "city": "臺中市",
+      "district": "太平區",
+      "extra": {
+        "services": "仲介",
+        "representative": "林恒揚",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -16727,25 +15840,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "允?開發有限公司",
-      "address": "臺北市信義區松德路65號9樓之3",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "93521357",
-      "city": "臺北市",
-      "district": "信義區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "葉政廷",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "允亞居不動產有限公司",
       "address": "臺南市北區大興街325巷58號1樓",
       "phone": null,
@@ -16894,6 +15988,25 @@
       "extra": {
         "services": "仲介",
         "representative": "白宜仟",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "允峯開發有限公司",
+      "address": "臺北市信義區松德路65號9樓之3",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "93521357",
+      "city": "臺北市",
+      "district": "信義區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "葉政廷",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -19360,25 +18473,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "光?開發股份有限公司",
-      "address": "臺南市永康區忠勇街10號2F",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "60666089",
-      "city": "臺南市",
-      "district": "永康區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "陳俊谷",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "光世代有限公司",
       "address": "臺南市中西區永華里民權路一段205號6樓之3",
       "phone": null,
@@ -19428,6 +18522,25 @@
       "extra": {
         "services": "代銷",
         "representative": "柴世強",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "光塩開發股份有限公司",
+      "address": "臺南市永康區忠勇街10號2F",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "60666089",
+      "city": "臺南市",
+      "district": "永康區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "陳俊谷",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -19553,7 +18666,7 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "光駿?有限公司",
+      "office": "光駿達有限公司",
       "address": "高雄市仁武區大灣里仁雄路443號1樓",
       "phone": null,
       "fax": null,
@@ -24019,25 +23132,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "利?有限公司",
-      "address": "臺中市烏日區大同路66號2樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "83571321",
-      "city": "臺中市",
-      "district": "烏日區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "李宜儒",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "利佰家房地產投資開發有限公司",
       "address": "臺南市北區公園路128號2樓之21",
       "phone": null,
@@ -24416,6 +23510,25 @@
         "services": "仲介、代銷",
         "representative": "江旻穎",
         "franchise": "住商實業股份有限公司(住商不動產)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "利鍀有限公司",
+      "address": "臺中市烏日區大同路66號2樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "83571321",
+      "city": "臺中市",
+      "district": "烏日區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "李宜儒",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -25504,26 +24617,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "勝?不動產經紀有限公司",
-      "address": "臺中市西屯區上石里青海路2段224號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "24585279",
-      "city": "臺中市",
-      "district": "西屯區",
-      "extra": {
-        "services": "仲介",
-        "representative": "詹豐澤",
-        "franchise": "住商實業股份有限公司(住商不動產)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "勝三不動產仲介行",
       "address": "高雄市林園區頂厝村東林西路319巷1號1樓",
       "phone": null,
@@ -25965,6 +25058,26 @@
       "extra": {
         "services": "仲介",
         "representative": "林欣卉",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "勝衆不動產經紀有限公司",
+      "address": "臺中市西屯區上石里青海路2段224號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "24585279",
+      "city": "臺中市",
+      "district": "西屯區",
+      "extra": {
+        "services": "仲介",
+        "representative": "詹豐澤",
+        "franchise": "住商實業股份有限公司(住商不動產)",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -29067,6 +28180,26 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
+      "office": "叁匠開發企業社",
+      "address": "桃園市中壢區環中東路874號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "91861935",
+      "city": "桃園市",
+      "district": "中壢區",
+      "extra": {
+        "services": "仲介",
+        "representative": "王馨翎",
+        "franchise": "中信房屋仲介股份有限公司",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
       "office": "及成不動產股份有限公司",
       "address": "桃園市桃園區國際路1段1059號",
       "phone": null,
@@ -29466,6 +28599,64 @@
         "services": "仲介",
         "representative": "張愃蕎",
         "franchise": "住商實業股份有限公司(住商不動產)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "双富不動產經紀有限公司",
+      "address": "臺中市清水區南社里中華路243號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "79951685",
+      "city": "臺中市",
+      "district": "清水區",
+      "extra": {
+        "services": "仲介",
+        "representative": "林雅琪",
+        "franchise": "東森京瑑股份有限公司(原東森房屋股份有限公司)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "双贏不動產股份有限公司",
+      "address": "臺北市文山區景文街92號6樓之2",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "28191732",
+      "city": "臺北市",
+      "district": "文山區",
+      "extra": {
+        "services": "仲介",
+        "representative": "虞慈貞",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "叙昌開發建設有限公司",
+      "address": "桃園市八德區霄裡里龍南路267號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90327560",
+      "city": "桃園市",
+      "district": "八德區",
+      "extra": {
+        "services": "仲介",
+        "representative": "李曜任",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -33960,26 +33151,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "周?資產管理有限公司",
-      "address": "臺北市中山區南京東路二段206號10樓之2",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "52655654",
-      "city": "臺北市",
-      "district": "中山區",
-      "extra": {
-        "services": "仲介、代銷、國外不動產",
-        "representative": "施明蕙",
-        "franchise": "太平洋房屋仲介股份有限公司",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "周大米不動產開發有限公司",
       "address": "新北市板橋區中正路216巷73號",
       "phone": null,
@@ -34010,6 +33181,26 @@
       "extra": {
         "services": "仲介",
         "representative": "周滿靜",
+        "franchise": "太平洋房屋仲介股份有限公司",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "周洤資產管理有限公司",
+      "address": "臺北市中山區南京東路二段206號10樓之2",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "52655654",
+      "city": "臺北市",
+      "district": "中山區",
+      "extra": {
+        "services": "仲介、代銷、國外不動產",
+        "representative": "施明蕙",
         "franchise": "太平洋房屋仲介股份有限公司",
         "org_type": "公司"
       },
@@ -35135,6 +34326,26 @@
       "extra": {
         "services": "代銷",
         "representative": "吳國忠",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "咏呈不動產開發有限公司",
+      "address": "桃園市桃園區光興里廈門街33號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "96761409",
+      "city": "桃園市",
+      "district": "桃園區",
+      "extra": {
+        "services": "仲介",
+        "representative": "林盈村",
+        "franchise": "創巨國際股份有限公司（永義房屋）",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -36580,6 +35791,163 @@
         "services": "仲介",
         "representative": "簡慈頨",
         "franchise": "住商實業股份有限公司(住商不動產)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "喆城開發股份有限公司",
+      "address": "臺中市西屯區協和里安和路33之5號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90281163",
+      "city": "臺中市",
+      "district": "西屯區",
+      "extra": {
+        "services": "代銷",
+        "representative": "戴媛芝",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "喆寓資產管理股份有限公司",
+      "address": "臺北市中山區八德路2段245號11樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90897581",
+      "city": "臺北市",
+      "district": "中山區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "陳香羽",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "喆日不動產有限公司",
+      "address": "臺北市中山區松江路97巷25號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "82978049",
+      "city": "臺北市",
+      "district": "中山區",
+      "extra": {
+        "services": "仲介",
+        "representative": "李美足",
+        "franchise": "住商實業股份有限公司(大家房屋)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "喆時國際開發有限公司",
+      "address": "臺北市大安區羅斯福路3段125號12樓之4",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "60662540",
+      "city": "臺北市",
+      "district": "大安區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "蔡少昀",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "喆璽不動產仲介經紀有限公司",
+      "address": "桃園市桃園區大興西路二段107號、107號2樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "50923373",
+      "city": "桃園市",
+      "district": "桃園區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "趙儀君",
+        "franchise": "創巨國際股份有限公司（永義房屋）",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "喆禮不動產仲介經紀有限公司",
+      "address": "桃園市桃園區永安路501號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "53823172",
+      "city": "桃園市",
+      "district": "桃園區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "趙儀君",
+        "franchise": "鴻運通股份有限公司(永慶不動產)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "喆禮好宅攻略有限公司",
+      "address": "桃園市中壢區環西路二段201號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "00133568",
+      "city": "桃園市",
+      "district": "中壢區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "趙儀君",
+        "franchise": "鴻運通股份有限公司(永慶不動產)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "喆禮資產開發有限公司",
+      "address": "桃園市桃園區青溪里中央街321號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "93695949",
+      "city": "桃園市",
+      "district": "桃園區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "趙儀君",
+        "franchise": "鴻運通股份有限公司(永慶不動產)",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -40602,6 +39970,63 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
+      "office": "堃全投資有限公司",
+      "address": "臺中市大雅區二和里學府路133號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90119628",
+      "city": "臺中市",
+      "district": "大雅區",
+      "extra": {
+        "services": "仲介",
+        "representative": "彭啟綸",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "堃發有限公司",
+      "address": "新北市三重區集成路3號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "00209980",
+      "city": "新北市",
+      "district": "三重區",
+      "extra": {
+        "services": "仲介",
+        "representative": "江信宏",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "堃鼎不動產經紀有限公司",
+      "address": "臺中市北區益華街147號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "13005963",
+      "city": "臺中市",
+      "district": "北區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "王壯臺",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
       "office": "堉慶不動產仲介",
       "address": "彰化縣鹿港鎮菜園里龍山街83號",
       "phone": null,
@@ -42357,7 +41782,7 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "大國興?有限公司",
+      "office": "大國興庒有限公司",
       "address": "臺中市中區臺灣大道1段329號10樓之1",
       "phone": null,
       "fax": null,
@@ -46740,44 +46165,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "天?實業股份有限公司",
-      "address": "桃園市桃園區鎮一街111號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "25078519",
-      "city": "桃園市",
-      "district": "桃園區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "黃正忠",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "天下?廣告策畫有限公司",
-      "address": "新竹縣竹北市東興里嘉豐北路45號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "42766250",
-      "city": "新竹縣",
-      "district": "竹北市",
-      "extra": {
-        "services": "代銷",
-        "representative": "張玉中",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "天下不動產",
       "address": "宜蘭縣宜蘭市中山路一段769號1樓",
       "phone": null,
@@ -46848,6 +46235,25 @@
         "services": "代銷",
         "representative": "周有倫",
         "org_type": "商號"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "天下滙廣告策畫有限公司",
+      "address": "新竹縣竹北市東興里嘉豐北路45號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "42766250",
+      "city": "新竹縣",
+      "district": "竹北市",
+      "extra": {
+        "services": "代銷",
+        "representative": "張玉中",
+        "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
     },
@@ -47561,6 +46967,25 @@
         "services": "仲介",
         "representative": "鄭立倫",
         "franchise": "鴻運通股份有限公司(永慶不動產)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "天滙實業股份有限公司",
+      "address": "桃園市桃園區鎮一街111號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "25078519",
+      "city": "桃園市",
+      "district": "桃園區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "黃正忠",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -57419,25 +56844,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "家?廣告股份有限公司",
-      "address": "新北市五股區新城八路412號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90706598",
-      "city": "新北市",
-      "district": "五股區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "游其皓",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "家事達不動產有限公司",
       "address": "新竹市東區關新路37號1樓",
       "phone": null,
@@ -58478,6 +57884,25 @@
       "extra": {
         "services": "仲介",
         "representative": "蔡朝發",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "家柇廣告股份有限公司",
+      "address": "新北市五股區新城八路412號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90706598",
+      "city": "新北市",
+      "district": "五股區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "游其皓",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -59905,63 +59330,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "富?不動產經紀有限公司",
-      "address": "臺中市北屯區軍福十九路2號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "50823016",
-      "city": "臺中市",
-      "district": "北屯區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "謝金德",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "富?不動產開發股份有限公司",
-      "address": "南投縣南投市平和里琯西街22號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "54959416",
-      "city": "南投縣",
-      "district": "南投市",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "陳慧諭",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "富?行銷股份有限公司",
-      "address": "桃園市桃園區中山路551號5樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90099550",
-      "city": "桃園市",
-      "district": "桃園區",
-      "extra": {
-        "services": "代銷",
-        "representative": "萬仁潭",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "富三商用不動產有限公司",
       "address": "高雄市鳳山區北昌路18號",
       "phone": null,
@@ -60672,6 +60040,25 @@
         "services": "仲介、代銷",
         "representative": "李善禎",
         "franchise": "南北不動產仲介經紀股份有限公司",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "富喆不動產開發股份有限公司",
+      "address": "南投縣南投市平和里琯西街22號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "54959416",
+      "city": "南投縣",
+      "district": "南投市",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "陳慧諭",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -62119,6 +61506,25 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
+      "office": "富湐行銷股份有限公司",
+      "address": "桃園市桃園區中山路551號5樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90099550",
+      "city": "桃園市",
+      "district": "桃園區",
+      "extra": {
+        "services": "代銷",
+        "representative": "萬仁潭",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
       "office": "富源地產有限公司",
       "address": "新北市板橋區文化路2段124巷4號3樓",
       "phone": null,
@@ -62149,6 +61555,25 @@
       "extra": {
         "services": "仲介",
         "representative": "黎雲珍",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "富珹不動產經紀有限公司",
+      "address": "臺中市北屯區軍福十九路2號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "50823016",
+      "city": "臺中市",
+      "district": "北屯區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "謝金德",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -64787,26 +64212,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "寬?不動產有限公司",
-      "address": "臺北市內湖區文德路28號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "00151208",
-      "city": "臺北市",
-      "district": "內湖區",
-      "extra": {
-        "services": "仲介",
-        "representative": "延泓剛",
-        "franchise": "中信房屋仲介股份有限公司",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "寬和行銷有限公司",
       "address": "臺北市中山區復興北路58號12樓",
       "phone": null,
@@ -65012,6 +64417,26 @@
       "extra": {
         "services": "代銷",
         "representative": "林宜靜",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "寬枂不動產有限公司",
+      "address": "臺北市內湖區文德路28號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "00151208",
+      "city": "臺北市",
+      "district": "內湖區",
+      "extra": {
+        "services": "仲介",
+        "representative": "延泓剛",
+        "franchise": "中信房屋仲介股份有限公司",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -69033,6 +68458,44 @@
       "extra": {
         "services": "仲介、代銷",
         "representative": "張景茹",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "峯巢不動產仲介行",
+      "address": "高雄市鳳山區鳳南一路39巷28號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "13899506",
+      "city": "高雄市",
+      "district": "鳳山區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "戴明星",
+        "org_type": "商號"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "峯鼎地產開發有限公司",
+      "address": "臺中市北屯區梅川東路5段290號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "93562547",
+      "city": "臺中市",
+      "district": "北屯區",
+      "extra": {
+        "services": "仲介",
+        "representative": "謝坤志",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -78439,6 +77902,25 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
+      "office": "惞巢資產管理顧問有限公司",
+      "address": "臺南市善化區中華路17號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "60786269",
+      "city": "臺南市",
+      "district": "善化區",
+      "extra": {
+        "services": "仲介",
+        "representative": "張欣銀",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
       "office": "惟創廣告事業有限公司",
       "address": "桃園市楊梅區瑞塘里萬大路187號(3樓)",
       "phone": null,
@@ -78470,25 +77952,6 @@
         "services": "仲介",
         "representative": "施秀美",
         "franchise": "住商實業股份有限公司(住商不動產)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "惠?實業股份有限公司",
-      "address": "臺中市東區建成路342之2號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "97345120",
-      "city": "臺中市",
-      "district": "東區",
-      "extra": {
-        "services": "仲介",
-        "representative": "呂森瀛",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -78546,6 +78009,25 @@
       "extra": {
         "services": "仲介",
         "representative": "朱惠民",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "惠双實業股份有限公司",
+      "address": "臺中市東區建成路342之2號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "97345120",
+      "city": "臺中市",
+      "district": "東區",
+      "extra": {
+        "services": "仲介",
+        "representative": "呂森瀛",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -86053,7 +85535,7 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "新航?房屋仲介有限公司",
+      "office": "新航綫房屋仲介有限公司",
       "address": "花蓮縣花蓮市中華路483號1樓",
       "phone": null,
       "fax": null,
@@ -87832,26 +87314,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "旭?不動產仲介經紀有限公司",
-      "address": "新北市新莊區中原路125號、127號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "24730858",
-      "city": "新北市",
-      "district": "新莊區",
-      "extra": {
-        "services": "仲介",
-        "representative": "黎聖忠",
-        "franchise": "東森京瑑股份有限公司(原東森房屋股份有限公司)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "旭仲房地產有限公司",
       "address": "新北市樹林區柑園街2段17號(1樓)",
       "phone": null,
@@ -87920,6 +87382,26 @@
       "extra": {
         "services": "仲介",
         "representative": "林芳君",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "旭堃不動產仲介經紀有限公司",
+      "address": "新北市新莊區中原路125號、127號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "24730858",
+      "city": "新北市",
+      "district": "新莊區",
+      "extra": {
+        "services": "仲介",
+        "representative": "黎聖忠",
+        "franchise": "東森京瑑股份有限公司(原東森房屋股份有限公司)",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -91869,6 +91351,25 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
+      "office": "昰通投資顧問有限公司",
+      "address": "桃園市中壢區青溪里永能路47號(1樓)",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "83373407",
+      "city": "桃園市",
+      "district": "中壢區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "羅格謙",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
       "office": "昱佳不動產有限公司",
       "address": "高雄市前鎮區隆興街61號1樓",
       "phone": null,
@@ -93047,6 +92548,25 @@
       "extra": {
         "services": "仲介、代銷",
         "representative": "洪子芸",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "晧翰建設開發有限公司",
+      "address": "桃園市新屋區頭洲里校前一街122巷9號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "83071450",
+      "city": "桃園市",
+      "district": "新屋區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "王?霖",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -94446,25 +93966,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "暘?不動產仲介企業",
-      "address": "花蓮縣吉安鄉慈惠二街69號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "93048296",
-      "city": "花蓮縣",
-      "district": "吉安鄉",
-      "extra": {
-        "services": "仲介",
-        "representative": "黃翊?",
-        "org_type": "商號"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "暘昇開發有限公司",
       "address": "桃園市平鎮區北華里金陵路228號2樓",
       "phone": null,
@@ -94496,6 +93997,25 @@
         "services": "仲介、代銷",
         "representative": "楊素季",
         "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "暘珉不動產仲介企業",
+      "address": "花蓮縣吉安鄉慈惠二街69號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "93048296",
+      "city": "花蓮縣",
+      "district": "吉安鄉",
+      "extra": {
+        "services": "仲介",
+        "representative": "黃翊?",
+        "org_type": "商號"
       },
       "source": "不動產經紀業備查資料"
     },
@@ -94860,26 +94380,6 @@
       "extra": {
         "services": "仲介",
         "representative": "陳怡良",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "有?不動產經紀股份有限公司",
-      "address": "臺北市松山區八德路3段249號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "54688250",
-      "city": "臺北市",
-      "district": "松山區",
-      "extra": {
-        "services": "仲介、代銷、國外不動產",
-        "representative": "俞國樑",
-        "franchise": "中信房屋仲介股份有限公司",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -95263,6 +94763,26 @@
         "services": "仲介",
         "representative": "謝志晟",
         "franchise": "愛家管理顧問股份有限公司(群義房屋)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "有爲不動產經紀股份有限公司",
+      "address": "臺北市松山區八德路3段249號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "54688250",
+      "city": "臺北市",
+      "district": "松山區",
+      "extra": {
+        "services": "仲介、代銷、國外不動產",
+        "representative": "俞國樑",
+        "franchise": "中信房屋仲介股份有限公司",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -95986,6 +95506,26 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
+      "office": "杦木地產有限公司",
+      "address": "高雄市苓雅區福德三路89號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "83254802",
+      "city": "高雄市",
+      "district": "苓雅區",
+      "extra": {
+        "services": "仲介",
+        "representative": "鍾怡伶",
+        "franchise": "鴻運通股份有限公司(永慶不動產)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
       "office": "杰旂地產股份有限公司",
       "address": "桃園市桃園區正光一街199號",
       "phone": null,
@@ -96055,25 +95595,6 @@
       "extra": {
         "services": "仲介、國外不動產",
         "representative": "嚴佩華",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "東?不動產經紀有限公司",
-      "address": "高雄市左營區左營下路315號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "85084682",
-      "city": "高雄市",
-      "district": "左營區",
-      "extra": {
-        "services": "仲介",
-        "representative": "沈明",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -96611,6 +96132,25 @@
         "services": "仲介",
         "representative": "宋文傑",
         "franchise": "鴻運通股份有限公司(永慶不動產)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "東峯不動產經紀有限公司",
+      "address": "高雄市左營區左營下路315號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "85084682",
+      "city": "高雄市",
+      "district": "左營區",
+      "extra": {
+        "services": "仲介",
+        "representative": "沈明",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -104524,44 +104064,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "永?不動產仲介經紀有限公司",
-      "address": "新北市三重區重陽路2段7號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "94266517",
-      "city": "新北市",
-      "district": "三重區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "游青豐",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "永?開發事業有限公司",
-      "address": "高雄市前鎮區一心二路128號6樓之2",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "00227002",
-      "city": "高雄市",
-      "district": "前鎮",
-      "extra": {
-        "services": "代銷",
-        "representative": "鄭文彬",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "永上不動產仲介經紀有限公司",
       "address": "新北市三重區三民街142號1樓",
       "phone": null,
@@ -105978,6 +105480,25 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
+      "office": "永棊不動產仲介經紀有限公司",
+      "address": "新北市三重區重陽路2段7號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "94266517",
+      "city": "新北市",
+      "district": "三重區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "游青豐",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
       "office": "永業不動產有限公司",
       "address": "臺中市西屯區安和路133之1號1樓",
       "phone": null,
@@ -106374,6 +105895,25 @@
       "extra": {
         "services": "代銷",
         "representative": "吳發義",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "永皣開發事業有限公司",
+      "address": "高雄市前鎮區一心二路128號6樓之2",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "00227002",
+      "city": "高雄市",
+      "district": "前鎮",
+      "extra": {
+        "services": "代銷",
+        "representative": "鄭文彬",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -108078,25 +107618,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "沅?企業社",
-      "address": "彰化縣員林市南平里員林大道5段79號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "87200650",
-      "city": "彰化縣",
-      "district": "員林市",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "施立勝",
-        "org_type": "商號"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "沅家房屋仲介有限公司",
       "address": "臺南市佳里區新生路280號1樓",
       "phone": null,
@@ -108129,6 +107650,25 @@
         "services": "仲介",
         "representative": "洪明典",
         "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "沅崊企業社",
+      "address": "彰化縣員林市南平里員林大道5段79號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "87200650",
+      "city": "彰化縣",
+      "district": "員林市",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "施立勝",
+        "org_type": "商號"
       },
       "source": "不動產經紀業備查資料"
     },
@@ -109672,6 +109212,25 @@
       "extra": {
         "services": "代銷",
         "representative": "林道鉉",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "洤裔不動產經紀股份有限公司",
+      "address": "臺中市沙鹿區鹿寮里光華路436號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90289995",
+      "city": "臺中市",
+      "district": "沙鹿區",
+      "extra": {
+        "services": "仲介",
+        "representative": "王威凱",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -111977,6 +111536,122 @@
         "services": "仲介",
         "representative": "許?耀",
         "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "滙丞廣告股份有限公司",
+      "address": "新北市新店區安興路105號10樓之3",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "50984687",
+      "city": "新北市",
+      "district": "新店區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "顏旭廷",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "滙凌企業社",
+      "address": "臺南市永康區自強路750巷68弄20號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "00418889",
+      "city": "臺南市",
+      "district": "永康區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "林惠玲",
+        "org_type": "商號"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "滙旺不動產有限公司",
+      "address": "高雄市岡山區阿公店路2段50號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "96776091",
+      "city": "高雄市",
+      "district": "岡山區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "李仲恆",
+        "franchise": "台慶國際股份有限公司",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "滙業廣告股份有限公司",
+      "address": "桃園市桃園區中德里永福西街117號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "86529939",
+      "city": "桃園市",
+      "district": "桃園區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "吳政哲",
+        "franchise": "台慶國際股份有限公司",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "滙誠富地產有限公司",
+      "address": "桃園市龜山區復興一路199號11樓之9",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "89147908",
+      "city": "桃園市",
+      "district": "龜山區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "丁怡傑",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "滙雙企業社",
+      "address": "臺中市太平區宜欣里宜昌路326號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "67978626",
+      "city": "臺中市",
+      "district": "太平區",
+      "extra": {
+        "services": "仲介",
+        "representative": "吳昶俊",
+        "org_type": "商號"
       },
       "source": "不動產經紀業備查資料"
     },
@@ -115323,6 +114998,44 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
+      "office": "珤椐不動產經紀商行",
+      "address": "臺中市清水區鰲峰里大街路62號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "95245933",
+      "city": "臺中市",
+      "district": "清水區",
+      "extra": {
+        "services": "仲介",
+        "representative": "周益群",
+        "org_type": "商號"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "珤田不動產經紀股份有限公司",
+      "address": "臺南市善化區光華路1號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "83271746",
+      "city": "臺南市",
+      "district": "善化區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "吳宗寶",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
       "office": "珺天下有限公司",
       "address": "桃園市桃園區信光里慈文路125號1樓",
       "phone": null,
@@ -116453,6 +116166,25 @@
       "extra": {
         "services": "仲介、代銷",
         "representative": "王瑩婷",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "瑺億物業有限公司",
+      "address": "高雄市前鎮區中華五路939巷38號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "89279484",
+      "city": "高雄市",
+      "district": "前鎮",
+      "extra": {
+        "services": "仲介",
+        "representative": "羅偉瑋",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -118251,25 +117983,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "畯?不動產經紀有限公司",
-      "address": "桃園市中壢區民族路六段618號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "28146548",
-      "city": "桃園市",
-      "district": "中壢區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "蘇宇雲",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "畯緯有限公司",
       "address": "高雄市鼓山區博愛二路343號6樓之5",
       "phone": null,
@@ -118281,6 +117994,25 @@
       "extra": {
         "services": "仲介",
         "representative": "李尚儒",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "畯不動產經紀有限公司",
+      "address": "桃園市中壢區民族路六段618號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "28146548",
+      "city": "桃園市",
+      "district": "中壢區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "蘇宇雲",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -118553,25 +118285,6 @@
         "representative": "林峰民",
         "franchise": "台慶國際股份有限公司",
         "org_type": "商號"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "百?房屋租賃有限公司",
-      "address": "臺中市南屯區向心路107之1號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "60721597",
-      "city": "臺中市",
-      "district": "南屯區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "林梓秦",
-        "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
     },
@@ -119037,6 +118750,25 @@
         "services": "仲介",
         "representative": "呂昭毅",
         "franchise": "住商實業股份有限公司(住商不動產)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "百峯房屋租賃有限公司",
+      "address": "臺中市南屯區向心路107之1號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "60721597",
+      "city": "臺中市",
+      "district": "南屯區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "林梓秦",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -122174,25 +121906,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "睿?有限公司",
-      "address": "新北市汐止區康寧街141巷39弄6號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "96576761",
-      "city": "新北市",
-      "district": "汐止區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "曾瓊右",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "睿宸廣告有限公司",
       "address": "新竹縣湖口鄉德盛村明豐路101巷16號1樓",
       "phone": null,
@@ -122281,6 +121994,25 @@
       "extra": {
         "services": "仲介、代銷",
         "representative": "吳健宇",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "睿昰有限公司",
+      "address": "新北市汐止區康寧街141巷39弄6號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "96576761",
+      "city": "新北市",
+      "district": "汐止區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "曾瓊右",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -123190,7 +122922,7 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "祐?不動產",
+      "office": "祐喆不動產",
       "address": "雲林縣虎尾鎮平和里文科路176號1樓",
       "phone": null,
       "fax": null,
@@ -123202,26 +122934,6 @@
         "services": "仲介、代銷",
         "representative": "張怡茹",
         "org_type": "商號"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "祐?不動產經紀有限公司",
-      "address": "臺中市太平區新坪里育賢路185號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90319132",
-      "city": "臺中市",
-      "district": "太平區",
-      "extra": {
-        "services": "仲介",
-        "representative": "洪偉凱",
-        "franchise": "創巨國際股份有限公司（永義房屋）",
-        "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
     },
@@ -123280,6 +122992,26 @@
         "services": "仲介、代銷",
         "representative": "廖志誠",
         "franchise": "全國不動產經紀股份有限公司",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "祐羣不動產經紀有限公司",
+      "address": "臺中市太平區新坪里育賢路185號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90319132",
+      "city": "臺中市",
+      "district": "太平區",
+      "extra": {
+        "services": "仲介",
+        "representative": "洪偉凱",
+        "franchise": "創巨國際股份有限公司（永義房屋）",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -126106,6 +125838,26 @@
       "extra": {
         "services": "仲介、代銷",
         "representative": "蕭延青",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "秐品不動產經紀有限公司",
+      "address": "苗栗縣竹南鎮大埔里1鄰大埔一街72號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "00214864",
+      "city": "苗栗縣",
+      "district": "竹南鎮",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "高美娟",
+        "franchise": "鴻運通股份有限公司(永慶不動產)",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -130476,6 +130228,26 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
+      "office": "綋杺不動產事業有限公司",
+      "address": "高雄市三民區正忠路251號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "94066567",
+      "city": "高雄市",
+      "district": "三民區",
+      "extra": {
+        "services": "仲介",
+        "representative": "賴淑惠",
+        "franchise": "鴻毅服務股份有限公司(有巢氏房屋)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
       "office": "經典土地開發股份有限公司",
       "address": "桃園市蘆竹區山鼻二路21號、2樓",
       "phone": null,
@@ -131486,25 +131258,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "羅?不動產管理顧問有限公司",
-      "address": "臺北市松山區南京東路4段17號7樓之1",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "70358001",
-      "city": "臺北市",
-      "district": "松山區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "陳秋千",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "羅以生活事業有限公司",
       "address": "高雄市鳳山區新富路450號1樓",
       "phone": null,
@@ -131517,6 +131270,25 @@
         "services": "仲介",
         "representative": "白鴻賓",
         "franchise": "愛家管理顧問股份有限公司(群義房屋)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "羅喆不動產管理顧問有限公司",
+      "address": "臺北市松山區南京東路4段17號7樓之1",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "70358001",
+      "city": "臺北市",
+      "district": "松山區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "陳秋千",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -132659,6 +132431,46 @@
       "extra": {
         "services": "仲介",
         "representative": "林少宇",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "羣展資產顧問有限公司",
+      "address": "新北市三重區中正北路146號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "93672039",
+      "city": "新北市",
+      "district": "三重區",
+      "extra": {
+        "services": "仲介",
+        "representative": "吳世傑",
+        "franchise": "中信房屋仲介股份有限公司",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "羣達不動產有限公司",
+      "address": "臺南市新營區東興路296號一樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "83524876",
+      "city": "臺南市",
+      "district": "新營區",
+      "extra": {
+        "services": "仲介",
+        "representative": "林信宏",
+        "franchise": "住商實業股份有限公司(住商不動產)",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -135166,18 +134978,36 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "聖?地產有限公司",
-      "address": "嘉義市西區嘉義市光路里世賢路四段164號",
+      "office": "联城宏業有限公司",
+      "address": "高雄市新興區南臺路23號3樓之1",
       "phone": null,
       "fax": null,
       "guild": null,
-      "tax_id": "93593133",
-      "city": "嘉義市",
-      "district": "西區",
+      "tax_id": "59158580",
+      "city": "高雄市",
+      "district": "新興區",
       "extra": {
-        "services": "仲介",
-        "representative": "吳昶紳",
-        "franchise": "買屋知識家股份有限公司(臺灣房屋)",
+        "services": "代銷",
+        "representative": "黃俊豪",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "联大宏業廣告有限公司",
+      "address": "高雄市新興區南臺路23號3樓之1",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "28617890",
+      "city": "高雄市",
+      "district": "新興區",
+      "extra": {
+        "services": "代銷",
+        "representative": "黃俊豪",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -135318,6 +135148,26 @@
         "services": "仲介",
         "representative": "陳志向",
         "org_type": "商號"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "聖栢地產有限公司",
+      "address": "嘉義市西區嘉義市光路里世賢路四段164號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "93593133",
+      "city": "嘉義市",
+      "district": "西區",
+      "extra": {
+        "services": "仲介",
+        "representative": "吳昶紳",
+        "franchise": "買屋知識家股份有限公司(臺灣房屋)",
+        "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
     },
@@ -137953,6 +137803,25 @@
       "extra": {
         "services": "仲介",
         "representative": "尋怡嘉",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "肁雋不動產有限公司",
+      "address": "臺中市沙鹿區光華路115號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "96827296",
+      "city": "臺中市",
+      "district": "沙鹿區",
+      "extra": {
+        "services": "仲介",
+        "representative": "陳秝莛",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -141488,7 +141357,27 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "菖?有限公司",
+      "office": "菐居地產開發有限公司",
+      "address": "臺中市南屯區豐樂里黎明路1段908號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "91095552",
+      "city": "臺中市",
+      "district": "南屯區",
+      "extra": {
+        "services": "仲介",
+        "representative": "王映薇",
+        "franchise": "鴻毅服務股份有限公司(有巢氏房屋)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "菖蕂有限公司",
       "address": "彰化縣彰化市興北里三民路297巷29弄1號7樓",
       "phone": null,
       "fax": null,
@@ -144641,26 +144530,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "蘋?國際地產有限公司",
-      "address": "高雄市橋頭區成功南路661號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90439256",
-      "city": "高雄市",
-      "district": "橋頭區",
-      "extra": {
-        "services": "仲介、國外不動產",
-        "representative": "李柏漢",
-        "franchise": "台慶國際股份有限公司",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "蘋果動力行銷股份有限公司",
       "address": "雲林縣斗六市鎮西里府文路19之10號1樓",
       "phone": null,
@@ -144711,6 +144580,26 @@
       "extra": {
         "services": "仲介、代銷",
         "representative": "李宗森",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "蘋菓國際地產有限公司",
+      "address": "高雄市橋頭區成功南路661號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90439256",
+      "city": "高雄市",
+      "district": "橋頭區",
+      "extra": {
+        "services": "仲介、國外不動產",
+        "representative": "李柏漢",
+        "franchise": "台慶國際股份有限公司",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -144981,6 +144870,45 @@
         "services": "仲介",
         "representative": "賴柚吉",
         "franchise": "買屋知識家股份有限公司(臺灣房屋)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "衆信不動產仲介企業社",
+      "address": "臺東縣臺東市漢中街93號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "81390400",
+      "city": "臺東縣",
+      "district": "臺東市",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "簡志修",
+        "franchise": "鴻毅服務股份有限公司(有巢氏房屋)",
+        "org_type": "商號"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "衆和地產有限公司",
+      "address": "屏東縣屏東市勝利東路3號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "94088247",
+      "city": "屏東縣",
+      "district": "屏東市",
+      "extra": {
+        "services": "仲介",
+        "representative": "陳漢璋",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -146274,6 +146202,25 @@
         "services": "仲介、代銷、國外不動產",
         "representative": "簡玉芬",
         "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "詥盛地產企業社",
+      "address": "宜蘭縣壯圍鄉壯五路259號一樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "91141227",
+      "city": "宜蘭縣",
+      "district": "壯圍鄉",
+      "extra": {
+        "services": "仲介",
+        "representative": "莊志仁",
+        "org_type": "商號"
       },
       "source": "不動產經紀業備查資料"
     },
@@ -148903,7 +148850,7 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "谷圓?廣告有限公司",
+      "office": "谷圓鋭廣告有限公司",
       "address": "高雄市鼓山區文信路248號11樓之1",
       "phone": null,
       "fax": null,
@@ -149050,44 +148997,6 @@
         "services": "仲介",
         "representative": "王萬禮",
         "franchise": "中信房屋仲介股份有限公司",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "豐?不動產企業社",
-      "address": "臺南市新營區新東里東興路93號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "89106006",
-      "city": "臺南市",
-      "district": "新營區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "李明璋",
-        "org_type": "商號"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "豐?國際地產股份有限公司",
-      "address": "臺北市中山區民權東路3段35號11樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "52262047",
-      "city": "臺北市",
-      "district": "中山區",
-      "extra": {
-        "services": "代銷、國外不動產",
-        "representative": "陳衍豪",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -149652,6 +149561,25 @@
       "extra": {
         "services": "仲介",
         "representative": "林志宏",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "豐滙國際地產股份有限公司",
+      "address": "臺北市中山區民權東路3段35號11樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "52262047",
+      "city": "臺北市",
+      "district": "中山區",
+      "extra": {
+        "services": "代銷、國外不動產",
+        "representative": "陳衍豪",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -150275,6 +150203,25 @@
         "representative": "林敬弘",
         "franchise": "太平洋房屋仲介股份有限公司",
         "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "豐萪不動產企業社",
+      "address": "臺南市新營區新東里東興路93號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "89106006",
+      "city": "臺南市",
+      "district": "新營區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "李明璋",
+        "org_type": "商號"
       },
       "source": "不動產經紀業備查資料"
     },
@@ -151133,25 +151080,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "賀?不動產仲介有限公司",
-      "address": "臺中市潭子區潭陽里圓通南路229號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "85049855",
-      "city": "臺中市",
-      "district": "潭子區",
-      "extra": {
-        "services": "仲介",
-        "representative": "陳志棕",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "賀康不動產仲介經紀有限公司",
       "address": "桃園市大園區領航北路4段396號1樓",
       "phone": null,
@@ -151222,6 +151150,25 @@
       "extra": {
         "services": "仲介",
         "representative": "蔡德漳",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "賀衆不動產仲介有限公司",
+      "address": "臺中市潭子區潭陽里圓通南路229號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "85049855",
+      "city": "臺中市",
+      "district": "潭子區",
+      "extra": {
+        "services": "仲介",
+        "representative": "陳志棕",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -152525,6 +152472,25 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
+      "office": "辻億廣告有限公司",
+      "address": "新北市新莊區中央路576號18樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90568223",
+      "city": "新北市",
+      "district": "新莊區",
+      "extra": {
+        "services": "代銷",
+        "representative": "劉子瑜",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
       "office": "迎主不動產股份有限公司",
       "address": "嘉義市西區西平里博愛路二段403號",
       "phone": null,
@@ -153392,26 +153358,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "達?不動產股份有限公司",
-      "address": "新北市淡水區淡金路38巷78號(1樓)",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "27595638",
-      "city": "新北市",
-      "district": "淡水區",
-      "extra": {
-        "services": "仲介",
-        "representative": "王競民",
-        "franchise": "住商實業股份有限公司(住商不動產)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "達仁地產有限公司",
       "address": "臺中市北屯區松竹路1段1316號1樓",
       "phone": null,
@@ -153502,6 +153448,26 @@
       "extra": {
         "services": "代銷",
         "representative": "邱議鋒",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "達峯不動產股份有限公司",
+      "address": "新北市淡水區淡金路38巷78號(1樓)",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "27595638",
+      "city": "新北市",
+      "district": "淡水區",
+      "extra": {
+        "services": "仲介",
+        "representative": "王競民",
+        "franchise": "住商實業股份有限公司(住商不動產)",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -154628,25 +154594,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "都?廣告有限公司",
-      "address": "桃園市中壢區龍慈路816號11樓之5",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "69558868",
-      "city": "桃園市",
-      "district": "中壢區",
-      "extra": {
-        "services": "代銷",
-        "representative": "莫舜義",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "都市房屋仲介有限公司",
       "address": "臺北市松山區復興北路179號12樓之2",
       "phone": null,
@@ -154659,6 +154606,25 @@
         "services": "仲介",
         "representative": "林美君",
         "franchise": "聯政興業股份有限公司",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "都滙廣告有限公司",
+      "address": "桃園市中壢區龍慈路816號11樓之5",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "69558868",
+      "city": "桃園市",
+      "district": "中壢區",
+      "extra": {
+        "services": "代銷",
+        "representative": "莫舜義",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -155016,25 +154982,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "金?廣告股份有限公司",
-      "address": "桃園市大溪區仁愛里仁和路一段16巷107號(1樓)",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "62239794",
-      "city": "桃園市",
-      "district": "大溪區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "杜佑文",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "金世代房屋仲介經紀企業社",
       "address": "彰化縣彰化市浮圳里浮圳巷4-2號",
       "phone": null,
@@ -155379,6 +155326,25 @@
         "services": "仲介",
         "representative": "廖?玲",
         "franchise": "台慶國際股份有限公司",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "金壐廣告股份有限公司",
+      "address": "桃園市大溪區仁愛里仁和路一段16巷107號(1樓)",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "62239794",
+      "city": "桃園市",
+      "district": "大溪區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "杜佑文",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -158123,26 +158089,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "鉅?不動產有限公司",
-      "address": "桃園市龜山區樂善二路483號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90011513",
-      "city": "桃園市",
-      "district": "龜山區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "周佳緯",
-        "franchise": "創巨國際股份有限公司（永義房屋）",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "鉅仲有限公司",
       "address": "臺中市北屯區崇德十路2段172之5號1樓",
       "phone": null,
@@ -158521,6 +158467,26 @@
         "services": "仲介",
         "representative": "彭成智",
         "franchise": "台慶國際股份有限公司",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "鉅訸不動產有限公司",
+      "address": "桃園市龜山區樂善二路483號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90011513",
+      "city": "桃園市",
+      "district": "龜山區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "周佳緯",
+        "franchise": "創巨國際股份有限公司（永義房屋）",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -159475,26 +159441,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "錦?不動產有限公司",
-      "address": "桃園市桃園區文中路2號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90160040",
-      "city": "桃園市",
-      "district": "桃園區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "蘇慧龍",
-        "franchise": "鴻運通股份有限公司(永慶不動產)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "錦城不動產有限公司",
       "address": "雲林縣虎尾鎮興中里15鄰興中300-12號",
       "phone": null,
@@ -159545,6 +159491,26 @@
       "extra": {
         "services": "代銷",
         "representative": "張柏楷",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "錦秴不動產有限公司",
+      "address": "桃園市桃園區文中路2號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90160040",
+      "city": "桃園市",
+      "district": "桃園區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "蘇慧龍",
+        "franchise": "鴻運通股份有限公司(永慶不動產)",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -162275,25 +162241,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "長?建築行銷有限公司",
-      "address": "桃園市桃園區國強十街79之3號2樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "60672358",
-      "city": "桃園市",
-      "district": "桃園區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "李長恩",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "長佇居不動產有限公司",
       "address": "臺南市北區東豐路219號",
       "phone": null,
@@ -162595,6 +162542,25 @@
         "services": "仲介",
         "representative": "陳淑真",
         "franchise": "鴻毅服務股份有限公司(有巢氏房屋)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "長悦建築行銷有限公司",
+      "address": "桃園市桃園區國強十街79之3號2樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "60672358",
+      "city": "桃園市",
+      "district": "桃園區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "李長恩",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -164788,26 +164754,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "雄?不動產有限公司",
-      "address": "新北市樹林區中華路213號(1樓)",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "53200837",
-      "city": "新北市",
-      "district": "樹林區",
-      "extra": {
-        "services": "仲介",
-        "representative": "林本智",
-        "franchise": "鴻運通股份有限公司(永慶不動產)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "雄信不動產仲介經紀有限公司",
       "address": "高雄市苓雅區大順三路183之2號",
       "phone": null,
@@ -164838,6 +164784,26 @@
       "extra": {
         "services": "仲介",
         "representative": "?中和",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "雄峯不動產有限公司",
+      "address": "新北市樹林區中華路213號(1樓)",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "53200837",
+      "city": "新北市",
+      "district": "樹林區",
+      "extra": {
+        "services": "仲介",
+        "representative": "林本智",
+        "franchise": "鴻運通股份有限公司(永慶不動產)",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -168786,26 +168752,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "駿??開發有限公司",
-      "address": "苗栗縣頭份市中興里中興路366號1樓",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "90802728",
-      "city": "苗栗縣",
-      "district": "頭份市",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "吳炎全",
-        "franchise": "鴻毅服務股份有限公司(有巢氏房屋)",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "駿亨地產仲介經紀有限公司",
       "address": "基隆市信義區信一路63號1樓",
       "phone": null,
@@ -168937,6 +168883,26 @@
       "extra": {
         "services": "仲介、代銷、國外不動產",
         "representative": "廖淑媛",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "駿滙珹開發有限公司",
+      "address": "苗栗縣頭份市中興里中興路366號1樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90802728",
+      "city": "苗栗縣",
+      "district": "頭份市",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "吳炎全",
+        "franchise": "鴻毅服務股份有限公司(有巢氏房屋)",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -170345,25 +170311,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "鴻?資產管理有限公司",
-      "address": "高雄市鼓山區翠華路154號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "60682546",
-      "city": "高雄市",
-      "district": "鼓山區",
-      "extra": {
-        "services": "仲介",
-        "representative": "賴仲越",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "鴻偉不動產經紀有限公司",
       "address": "新北市淡水區新市二路三段152號",
       "phone": null,
@@ -171131,6 +171078,25 @@
         "services": "仲介、代銷",
         "representative": "陳琪",
         "franchise": "買屋知識家股份有限公司(臺灣房屋)",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "鴻矅資產管理有限公司",
+      "address": "高雄市鼓山區翠華路154號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "60682546",
+      "city": "高雄市",
+      "district": "鼓山區",
+      "extra": {
+        "services": "仲介",
+        "representative": "賴仲越",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -173167,64 +173133,6 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
-      "office": "鼎?不動產經紀有限公司",
-      "address": "臺中市沙鹿區三鹿里向上路7段32號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "24583119",
-      "city": "臺中市",
-      "district": "沙鹿區",
-      "extra": {
-        "services": "仲介、代銷、國外不動產",
-        "representative": "白宗哲",
-        "franchise": "二十一世紀不動產股份有限公司",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "鼎?廣告有限公司",
-      "address": "臺北市松山區八德路2段348號11樓之8",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "83041631",
-      "city": "臺北市",
-      "district": "松山區",
-      "extra": {
-        "services": "仲介、代銷",
-        "representative": "廖雅雯",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
-      "office": "鼎?房屋有限公司",
-      "address": "桃園市平鎮區振中街120巷1號",
-      "phone": null,
-      "fax": null,
-      "guild": null,
-      "tax_id": "60356704",
-      "city": "桃園市",
-      "district": "平鎮",
-      "extra": {
-        "services": "仲介",
-        "representative": "廖?評",
-        "org_type": "公司"
-      },
-      "source": "不動產經紀業備查資料"
-    },
-    {
-      "person": null,
-      "license_no": null,
-      "valid_until": null,
       "office": "鼎一房地產有限公司",
       "address": "雲林縣斗南鎮中正路288號",
       "phone": null,
@@ -173631,6 +173539,25 @@
       "person": null,
       "license_no": null,
       "valid_until": null,
+      "office": "鼎堃房屋有限公司",
+      "address": "桃園市平鎮區振中街120巷1號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "60356704",
+      "city": "桃園市",
+      "district": "平鎮",
+      "extra": {
+        "services": "仲介",
+        "representative": "廖?評",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
       "office": "鼎堅不動產開發有限公司",
       "address": "新北市三重區三德街3號",
       "phone": null,
@@ -173876,6 +173803,45 @@
       "extra": {
         "services": "仲介",
         "representative": "郭宏任",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "鼎峯不動產經紀有限公司",
+      "address": "臺中市沙鹿區三鹿里向上路7段32號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "24583119",
+      "city": "臺中市",
+      "district": "沙鹿區",
+      "extra": {
+        "services": "仲介、代銷、國外不動產",
+        "representative": "白宗哲",
+        "franchise": "二十一世紀不動產股份有限公司",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "鼎峯廣告有限公司",
+      "address": "臺北市松山區八德路2段348號11樓之8",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "83041631",
+      "city": "臺北市",
+      "district": "松山區",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "廖雅雯",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
@@ -176269,6 +176235,44 @@
       "extra": {
         "services": "仲介",
         "representative": "沈偉民",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "睿不動產有限公司",
+      "address": "屏東縣內埔鄉東寧村勝利路331號一樓",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "89132497",
+      "city": "屏東縣",
+      "district": "內埔鄉",
+      "extra": {
+        "services": "仲介、代銷",
+        "representative": "陳麗珍",
+        "org_type": "公司"
+      },
+      "source": "不動產經紀業備查資料"
+    },
+    {
+      "person": null,
+      "license_no": null,
+      "valid_until": null,
+      "office": "塍不動產有限公司",
+      "address": "臺中市西屯區西墩里黎明路3段482號",
+      "phone": null,
+      "fax": null,
+      "guild": null,
+      "tax_id": "90087891",
+      "city": "臺中市",
+      "district": "西屯區",
+      "extra": {
+        "services": "仲介",
+        "representative": "黃旭逢",
         "org_type": "公司"
       },
       "source": "不動產經紀業備查資料"
