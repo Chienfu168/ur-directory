@@ -1,0 +1,1129 @@
+{
+  "date": "2026-12-14",
+  "previous_count": 29073,
+  "count": 29199,
+  "added": [
+    {
+      "id": "co-04441943",
+      "name": "賀華實業股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-07524729",
+      "name": "國營臺灣鐵路股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-12761341",
+      "name": "鑫弘營造有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-12794960",
+      "name": "拓頻實業股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-16740396",
+      "name": "天剛投資股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-16857091",
+      "name": "崧嶺實業有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-16951877",
+      "name": "嘉南汽車有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-20789048",
+      "name": "永柏企業股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-22211704",
+      "name": "美一塑膠實業股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-22666774",
+      "name": "大元工程股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-23094649",
+      "name": "柏梵科技股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-23121575",
+      "name": "大順發企業股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-23825552",
+      "name": "伍佳投資股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-23946438",
+      "name": "寶源機械股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-24319293",
+      "name": "京旺開發建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-24459603",
+      "name": "璽安公寓大廈管理維護股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-24592742",
+      "name": "麗寶不動產開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-24742094",
+      "name": "創生活健康有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-24970420",
+      "name": "調皮股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-27555517",
+      "name": "皓胤股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-27564017",
+      "name": "遠碩建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-27744068",
+      "name": "金獅國際企業股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-28184839",
+      "name": "富通興業股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-28532149",
+      "name": "連建開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-42563121",
+      "name": "九裕建設有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-42847269",
+      "name": "創新生活科技股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-42876073",
+      "name": "華芳建設有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-50806276",
+      "name": "佳澄建設有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-50809725",
+      "name": "尚源建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-50819821",
+      "name": "京霖建設有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-52454592",
+      "name": "寶基投資股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-52461496",
+      "name": "仁通投資股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-52476152",
+      "name": "京城國際建築經理股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-53065086",
+      "name": "來瑪科技股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-53351996",
+      "name": "泰碁建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-53410518",
+      "name": "武村開發建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-53477073",
+      "name": "陞逸建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-54275125",
+      "name": "牧騰生物科技股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-54637540",
+      "name": "嘉耘投資實業股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-54718965",
+      "name": "元利環球股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-54905995",
+      "name": "潤興建設有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-54964810",
+      "name": "吉正有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-55701076",
+      "name": "元順營造股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-55849964",
+      "name": "億融有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-56686088",
+      "name": "惠理建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-57014736",
+      "name": "峰茂實業股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-58250510",
+      "name": "鉅陞國際開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-60239576",
+      "name": "蒂秈實業有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-60242679",
+      "name": "台灣碳資產股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-60321558",
+      "name": "睿衡資本股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-60360088",
+      "name": "安卡投資股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-60691165",
+      "name": "恆創建築行銷股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-60727240",
+      "name": "天潤建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-60741833",
+      "name": "真實風尚股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-60781187",
+      "name": "源盛控股股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-61871062",
+      "name": "成功禮仁開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-61967295",
+      "name": "富達德有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-61989586",
+      "name": "天字營造股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-61996881",
+      "name": "宏禮建設開發有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-62153867",
+      "name": "承珩營造股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-66532268",
+      "name": "得森股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-67215509",
+      "name": "鐿來興業有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-69262106",
+      "name": "東蒸有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-80535287",
+      "name": "南科聯合興業股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-82954644",
+      "name": "永京建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-82991514",
+      "name": "裝劇卉室內裝修工程設計股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83052307",
+      "name": "義大利肉舖股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83184341",
+      "name": "宥喆開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83200026",
+      "name": "科進栢誠工程顧問股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83218594",
+      "name": "墾丁航空有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83250904",
+      "name": "吉日良辰有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83258808",
+      "name": "築寶開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83259692",
+      "name": "元生種股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83266173",
+      "name": "沐智科技股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83292952",
+      "name": "寶溢建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83297767",
+      "name": "雲寶建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83308434",
+      "name": "錦太開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83387253",
+      "name": "皇亞建設開發有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83398195",
+      "name": "方臻盟股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83470766",
+      "name": "麗崴建設開發有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83506791",
+      "name": "新合達科技股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83608235",
+      "name": "欣雄建設實業股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-83713659",
+      "name": "聯懋建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-85043803",
+      "name": "昱錦有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-85071455",
+      "name": "勤謙土地開發有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-85082880",
+      "name": "爾德投資股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-85083635",
+      "name": "樂頤投資股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-85096462",
+      "name": "百鋒建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-85132501",
+      "name": "六福投資股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-86101288",
+      "name": "傑美建設有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-86421199",
+      "name": "谷樹建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-86611206",
+      "name": "大騰開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-86643397",
+      "name": "建祥建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-86683550",
+      "name": "康美建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-86687182",
+      "name": "桂裕建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-89147169",
+      "name": "航空城建築開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-89182762",
+      "name": "律寶不動產管理顧問有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-89786670",
+      "name": "南榮開發建築股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90002985",
+      "name": "萬赫工程有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90027114",
+      "name": "越峰建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90045247",
+      "name": "德麗投資有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90053864",
+      "name": "忠石建築股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90104189",
+      "name": "齊功建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90118780",
+      "name": "宇心建築股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90126487",
+      "name": "沂昌開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90325401",
+      "name": "歆玥資產管理顧問有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90328625",
+      "name": "安成環球國際股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90381091",
+      "name": "方雄建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90509013",
+      "name": "全球誠信不動產開發投資股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90558098",
+      "name": "佳帛建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-90588229",
+      "name": "宏全建設地產股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-91022643",
+      "name": "福臨開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-93618731",
+      "name": "和漢建設開發有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-93638716",
+      "name": "宜華建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-93765888",
+      "name": "漢祐建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-94032379",
+      "name": "宏騰地產顧問有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-94076896",
+      "name": "謙禾建設股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-94111649",
+      "name": "安軒營造事業股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-94116285",
+      "name": "喜鴻開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-94228107",
+      "name": "欣富地產有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-96684179",
+      "name": "拾貳建築有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-96805309",
+      "name": "京鋮建設有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-96883310",
+      "name": "樹陽建設開發有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-96903673",
+      "name": "南偉開發有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-96970948",
+      "name": "樺汭化學纖維股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    },
+    {
+      "id": "co-97620245",
+      "name": "薇閣不動產開發股份有限公司",
+      "roles": [
+        "ur_registered"
+      ]
+    }
+  ],
+  "modified": [
+    {
+      "id": "co-00250100",
+      "name": "震盈營建股份有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-16397386",
+      "name": "百潤營造股份有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-18997007",
+      "name": "達欣工程股份有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-27960157",
+      "name": "心瀚資本股份有限公司",
+      "fields": [
+        "company",
+        "name",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-28630747",
+      "name": "漢來建設股份有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-43836070",
+      "name": "家澤有限公司",
+      "fields": [
+        "company",
+        "name",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-53458548",
+      "name": "燊旺不動產顧問有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-53632574",
+      "name": "耘家房屋企業有限公司",
+      "fields": [
+        "address",
+        "company",
+        "district",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-53776163",
+      "name": "巨芳地產開發有限公司",
+      "fields": [
+        "address",
+        "company",
+        "district",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-54298963",
+      "name": "鼎豐地產經紀有限公司",
+      "fields": [
+        "address",
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-54977033",
+      "name": "榮邦營造有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-56682822",
+      "name": "旭地營造股份有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-60303643",
+      "name": "杰旂地產股份有限公司",
+      "fields": [
+        "address",
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-60455824",
+      "name": "序展地產股份有限公司",
+      "fields": [
+        "address",
+        "company",
+        "district",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-60522400",
+      "name": "邑品營造有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-60563345",
+      "name": "輝愛建設有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-83223301",
+      "name": "建騏營造工程有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-84561321",
+      "name": "大成建設營造股份有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-90090734",
+      "name": "中穩建設開發營造股份有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-90173381",
+      "name": "大東資產開發有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-90608787",
+      "name": "總鈦營造有限公司",
+      "fields": [
+        "address",
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-90831961",
+      "name": "九泓不動產顧問有限公司",
+      "fields": [
+        "address",
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-93698283",
+      "name": "仲善國際股份有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-94059377",
+      "name": "高慶房屋仲介有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    },
+    {
+      "id": "co-96751325",
+      "name": "恒旺不動產有限公司",
+      "fields": [
+        "company",
+        "roles",
+        "sources"
+      ]
+    }
+  ],
+  "removed": []
+}
