@@ -2,7 +2,7 @@
   "industry": "appraiser",
   "label": "不動產估價師",
   "type": "roster",
-  "fetched_at": "2026-12-06",
+  "fetched_at": "2027-01-01",
   "sources": [
     {
       "name": "臺北市開業不動產估價師名冊",
@@ -16,7 +16,9 @@
       "provider": "臺中市政府地政局",
       "dataset": "https://data.gov.tw/dataset/83945",
       "url": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=8535c806-c6ce-43cf-a96f-24ed7ca8f44e",
-      "count": 90
+      "count": 90,
+      "guard": "下載失敗（無法取得 https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=8535c806-c6ce-43cf-a96f-24ed7ca8f44e：HTTPSConnectionPool(host='newdatacenter.taichung.gov.tw', port=443): Read timed out. (read timeout=90)）",
+      "kept_from": "2026-12-06"
     },
     {
       "name": "臺南市開業不動產估價師名冊",

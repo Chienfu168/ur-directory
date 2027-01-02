@@ -2,14 +2,16 @@
   "industry": "contractor",
   "label": "建築工程業",
   "type": "roster",
-  "fetched_at": "2026-12-09",
+  "fetched_at": "2027-01-01",
   "sources": [
     {
       "name": "六都公司登記資料－E營造及工程業",
       "provider": "經濟部商業發展署",
       "dataset": "https://data.gov.tw/dataset/166156",
       "url": "https://data.gcis.nat.gov.tw/od/file?oid=878A8B5A-D78A-4801-A5B7-3802437C443E",
-      "count": 3928
+      "count": 3928,
+      "guard": "下載失敗（無法取得 https://data.gcis.nat.gov.tw/od/file?oid=878A8B5A-D78A-4801-A5B7-3802437C443E：HTTP 500）",
+      "kept_from": "2026-12-09"
     },
     {
       "name": "北臺灣（排除六都）公司登記資料－E營造及工程業",

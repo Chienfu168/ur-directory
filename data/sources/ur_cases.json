@@ -2,7 +2,7 @@
   "industry": "ur_cases",
   "label": "民間都更事業核定案件",
   "type": "ur_cases",
-  "fetched_at": "2026-12-06",
+  "fetched_at": "2027-01-01",
   "sources": [
     {
       "name": "民間都更事業",
@@ -9227,7 +9227,7 @@
       "case_type": "民間自辦",
       "area_m2": 1713.29,
       "implementers": [
-        "生才實業股份有限公司"
+        "生才實業股份有限公司"
       ],
       "approved_date": "2016-04-11"
     },
@@ -16220,7 +16220,6 @@
   "implementers": {
     "316-2地號等2筆土地都市更新會": null,
     "OO更新會": null,
-    "生才實業股份有限公司": null,
     "一品居社區都市更新會": null,
     "三一建設股份有限公司": {
       "tax_id": "86476406",
@@ -16314,13 +16313,13 @@
       "tax_id": "53089833",
       "name": "世喆建設股份有限公司",
       "status": "核准設立",
-      "capital": 300000000,
+      "capital": 600000000,
       "paid_in_capital": 250000000,
       "representative": "陳坤地",
       "address": "臺北市松山區基隆路1段38號11樓",
       "register_org": "臺北市政府",
       "setup_date": "2010-09-07",
-      "last_change_date": "2026-05-13"
+      "last_change_date": "2026-12-23"
     },
     "世展建設股份有限公司": {
       "tax_id": "53099298",
@@ -16353,11 +16352,11 @@
       "status": "核准設立",
       "capital": 300000000,
       "paid_in_capital": 300000000,
-      "representative": "林永鍾",
+      "representative": "彭建銘",
       "address": "臺北市中山區中山北路1段11號10樓",
       "register_org": "臺北市政府",
       "setup_date": "1994-04-08",
-      "last_change_date": "2026-03-10"
+      "last_change_date": "2026-12-22"
     },
     "世豐國際開發股份有限公司": {
       "tax_id": "97381595",
@@ -16496,7 +16495,7 @@
       "address": "臺北市大安區永康里金山南路2段55號",
       "register_org": "商業發展署",
       "setup_date": "2003-01-01",
-      "last_change_date": "2026-08-07"
+      "last_change_date": "2026-12-16"
     },
     "丸文調理食品有限公司 光復門市": null,
     "丹棠天津股份有限公司": {
@@ -17207,7 +17206,7 @@
       "address": "臺北市大安區敦化南路2段218號8樓",
       "register_org": "商業發展署",
       "setup_date": "2015-03-30",
-      "last_change_date": "2026-11-04"
+      "last_change_date": "2026-12-15"
     },
     "南港國際二股份有限公司": {
       "tax_id": "24789219",
@@ -17219,7 +17218,7 @@
       "address": "臺北市大安區敦化南路2段218號8樓",
       "register_org": "商業發展署",
       "setup_date": "2015-03-30",
-      "last_change_date": "2026-11-05"
+      "last_change_date": "2026-12-15"
     },
     "博元建設股份有限公司": {
       "tax_id": "27543652",
@@ -17305,12 +17304,12 @@
       "name": "台新國際商業銀行股份有限公司",
       "status": "核准設立",
       "capital": 180000000000,
-      "paid_in_capital": 122991645930,
+      "paid_in_capital": 170341116560,
       "representative": "吳東亮",
       "address": "臺北市中山區中山北路2段44號1樓及地下1樓",
       "register_org": "商業發展署",
       "setup_date": "1992-02-25",
-      "last_change_date": "2026-06-12"
+      "last_change_date": "2027-01-01"
     },
     "台灣肥料股份有限公司": {
       "tax_id": "03795101",
@@ -17532,7 +17531,7 @@
       "address": "臺北市中山區復興北路60號9樓之5",
       "register_org": "臺北市政府",
       "setup_date": "2007-01-02",
-      "last_change_date": "2026-04-07"
+      "last_change_date": "2026-12-30"
     },
     "唐三彩建設股份有限公司": {
       "tax_id": "86683828",
@@ -17953,12 +17952,12 @@
       "name": "大立光電股份有限公司",
       "status": "核准設立",
       "capital": 2000000000,
-      "paid_in_capital": 1307981970,
+      "paid_in_capital": 1316178420,
       "representative": "林恩平",
       "address": "臺中市南屯區精科路11號",
       "register_org": "商業發展署",
       "setup_date": "1987-04-17",
-      "last_change_date": "2026-06-16"
+      "last_change_date": "2026-12-29"
     },
     "大華建設股份有限公司": {
       "tax_id": "11059409",
@@ -18455,7 +18454,7 @@
       "address": "臺北市大安區仁愛路3段32號6樓",
       "register_org": "臺北市政府",
       "setup_date": "2004-05-25",
-      "last_change_date": "2024-11-07"
+      "last_change_date": "2026-12-07"
     },
     "富都新開發股份有限公司": null,
     "富鉅鼎建設股份有限公司": {
@@ -18506,7 +18505,7 @@
       "address": "臺中市南屯區公益路二段51號16樓",
       "register_org": "臺中市政府",
       "setup_date": "2000-07-24",
-      "last_change_date": "2026-04-13"
+      "last_change_date": "2026-12-28"
     },
     "寶石建設開發股份有限公司": {
       "tax_id": "70496102",
@@ -18677,24 +18676,24 @@
       "name": "帝群建設股份有限公司",
       "status": "核准設立",
       "capital": 100000000,
-      "paid_in_capital": 65000000,
+      "paid_in_capital": 95000000,
       "representative": "王進祥",
       "address": "臺北市中山區松江路122號11樓",
       "register_org": "臺北市政府",
       "setup_date": "2007-01-05",
-      "last_change_date": "2024-11-19"
+      "last_change_date": "2026-12-14"
     },
     "常德建設股份有限公司": {
       "tax_id": "28479427",
       "name": "常德建設股份有限公司",
       "status": "核准設立",
       "capital": 431650000,
-      "paid_in_capital": 351650000,
+      "paid_in_capital": 401650000,
       "representative": "曹來春",
       "address": "臺北市大同區華陰街91號2樓",
       "register_org": "臺北市政府",
       "setup_date": "2007-03-20",
-      "last_change_date": "2026-04-27"
+      "last_change_date": "2026-12-23"
     },
     "常殷建設股份有限公司": {
       "tax_id": "84137775",
@@ -18712,13 +18711,13 @@
       "tax_id": "53930573",
       "name": "康厝建設股份有限公司",
       "status": "核准設立",
-      "capital": 100000000,
-      "paid_in_capital": 87210890,
+      "capital": 130000000,
+      "paid_in_capital": 117210890,
       "representative": "邱麗娟",
       "address": "臺北市中山區長安東路2段6之1號3樓",
       "register_org": "臺北市政府",
       "setup_date": "2012-09-11",
-      "last_change_date": "2026-09-14"
+      "last_change_date": "2026-12-14"
     },
     "康寶建設股份有限公司": {
       "tax_id": "27813542",
@@ -19174,13 +19173,13 @@
       "tax_id": "28490128",
       "name": "新潤建設股份有限公司",
       "status": "核准設立",
-      "capital": 1587400000,
-      "paid_in_capital": 1587400000,
+      "capital": 2105150000,
+      "paid_in_capital": 2105150000,
       "representative": "劉毅剛",
       "address": "臺北市中山區松江路66號11樓",
       "register_org": "商業發展署",
       "setup_date": "2007-04-25",
-      "last_change_date": "2025-12-01"
+      "last_change_date": "2026-12-10"
     },
     "新碩建設股份有限公司": {
       "tax_id": "27350351",
@@ -20233,7 +20232,7 @@
       "address": "新北市中和區中山路二段305號",
       "register_org": "商業發展署(南投辦公區)",
       "setup_date": "2007-03-27",
-      "last_change_date": "2026-08-11"
+      "last_change_date": "2026-12-08"
     },
     "漢堡開發建設股份有限公司": {
       "tax_id": "53421542",
@@ -20602,6 +20601,18 @@
       "setup_date": "2011-10-25",
       "last_change_date": "2026-09-23"
     },
+    "生才實業股份有限公司": {
+      "tax_id": "16640761",
+      "name": "生才實業股份有限公司",
+      "status": "核准設立",
+      "capital": 250000000,
+      "paid_in_capital": 250000000,
+      "representative": "何依蓉",
+      "address": "新北市樹林區學成路528之2號(1樓)",
+      "register_org": "新北市政府",
+      "setup_date": "1998-08-26",
+      "last_change_date": "2026-02-04"
+    },
     "甲山林建設股份有限公司": {
       "tax_id": "24300338",
       "name": "甲山林建設股份有限公司",
@@ -20766,13 +20777,13 @@
       "tax_id": "28862979",
       "name": "碩樺建設股份有限公司",
       "status": "核准設立",
-      "capital": 60000000,
-      "paid_in_capital": 60000000,
+      "capital": 76800000,
+      "paid_in_capital": 76800000,
       "representative": "趙素堅",
       "address": "臺北市大同區承德路2段81號4樓之2",
       "register_org": "臺北市政府",
       "setup_date": "2008-04-23",
-      "last_change_date": "2025-08-25"
+      "last_change_date": "2026-12-09"
     },
     "碩禾建設股份有限公司": {
       "tax_id": "53924039",
@@ -20940,7 +20951,7 @@
       "address": "臺北市大同區承德路2段81號4樓之2",
       "register_org": "臺北市政府",
       "setup_date": "1998-05-14",
-      "last_change_date": "2025-03-10"
+      "last_change_date": "2026-12-29"
     },
     "立盛開發股份有限公司": {
       "tax_id": "54818373",
@@ -21037,7 +21048,7 @@
       "address": "臺北市信義區忠孝東路5段386號6樓",
       "register_org": "臺北市政府",
       "setup_date": "2003-01-22",
-      "last_change_date": "2026-01-09"
+      "last_change_date": "2026-12-24"
     },
     "紘石建設股份有限公司": {
       "tax_id": "24454776",
@@ -21176,18 +21187,7 @@
       "setup_date": "2013-08-20",
       "last_change_date": "2026-07-27"
     },
-    "翔譽國際建設股份有限公司": {
-      "tax_id": "27960157",
-      "name": "翔譽國際建設股份有限公司",
-      "status": "核准設立",
-      "capital": 1250000000,
-      "paid_in_capital": 1192800000,
-      "representative": "張修清",
-      "address": "臺北市松山區南京東路4段16號5樓",
-      "register_org": "商業發展署(實收資本額5億元以上)",
-      "setup_date": "2005-10-17",
-      "last_change_date": "2024-08-23"
-    },
+    "翔譽國際建設股份有限公司": null,
     "耀達建設股份有限公司": {
       "tax_id": "16617446",
       "name": "耀達建設股份有限公司",
@@ -21518,7 +21518,7 @@
       "address": "臺北市中山區松江路182號10樓",
       "register_org": "臺北市政府",
       "setup_date": "2000-03-20",
-      "last_change_date": "2025-12-26"
+      "last_change_date": "2026-12-24"
     },
     "華南金資產管理股份有限公司": {
       "tax_id": "27255595",
@@ -21948,7 +21948,7 @@
       "address": "臺北市大安區敦化南路2段92號9樓",
       "register_org": "商業發展署",
       "setup_date": "1967-02-13",
-      "last_change_date": "2026-06-30"
+      "last_change_date": "2026-12-09"
     },
     "達永建設股份有限公司": {
       "tax_id": "86853800",
@@ -22045,7 +22045,7 @@
       "address": "新北市新莊區復興路2段175巷2弄2號1樓",
       "register_org": "商業發展署(南投辦公區)",
       "setup_date": "2006-01-03",
-      "last_change_date": "2026-04-07"
+      "last_change_date": "2026-12-09"
     },
     "鄉林建設事業股份有限公司": {
       "tax_id": "23641822",
@@ -22222,7 +22222,7 @@
       "address": "新北市泰山區明志路3段350號16樓",
       "register_org": "新北市政府",
       "setup_date": "1997-02-26",
-      "last_change_date": "2026-01-20"
+      "last_change_date": "2026-12-14"
     },
     "長虹建設股份有限公司": {
       "tax_id": "04633597",
